@@ -1,0 +1,199 @@
+// =============================================================
+//  PAGES / HOME
+// =============================================================
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// -------------------------------------------------------------
+//  Hero slider
+// -------------------------------------------------------------
+.hero {
+  position: relative;
+  overflow: hidden;
+
+  &__slides { position: relative; }
+
+  &__slide {
+    position: relative;
+    display: none;
+    min-height: 420px;
+    @include respond-to('tablet') { min-height: 540px; }
+    @include respond-to('desktop') { min-height: 620px; }
+
+    &.is-active { display: block; animation: fade-in $transition-slow; }
+  }
+
+  &__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    @include container;
+    @include flex(column, center, flex-start);
+    height: 100%;
+    min-height: inherit;
+    padding-block: $space-7;
+    color: #fff;
+  }
+  &__slide::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba($maroon, 0.6) 0%, rgba($maroon, 0.1) 60%);
+  }
+
+  &__eyebrow { color: $accent; letter-spacing: 3px; text-transform: uppercase; font-weight: $fw-semibold; }
+  &__title { font-family: $font-heading; color: #fff; font-size: fluid($fs-3xl, 4rem); max-width: 16ch; margin-block: $space-3; }
+  &__text { color: rgba(#fff, 0.9); font-size: $fs-md; max-width: 40ch; margin-bottom: $space-5; }
+
+  // Arrows
+  &__arrow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    z-index: 3;
+    @include flex-center;
+    width: 48px; height: 48px;
+    border-radius: $radius-circle;
+    background: rgba(#fff, 0.85);
+    color: $primary;
+    font-size: $fs-lg;
+    transition: background $transition;
+    &:hover { background: #fff; }
+    &--prev { left: $space-4; }
+    &--next { right: $space-4; }
+    @include respond-below('tablet') { display: none; }
+  }
+
+  // Dots
+  &__dots {
+    position: absolute; bottom: $space-5; left: 50%; transform: translateX(-50%);
+    z-index: 3;
+    display: flex; gap: $space-2;
+  }
+  &__dot {
+    width: 10px; height: 10px; border-radius: $radius-pill;
+    background: rgba(#fff, 0.5);
+    transition: width $transition, background $transition;
+    &.is-active { width: 28px; background: $accent; }
+  }
+}
+
+// -------------------------------------------------------------
+//  Shop-by-category strip
+// -------------------------------------------------------------
+.category-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-4;
+  @include respond-to('mobile') { grid-template-columns: repeat(4, 1fr); }
+  @include respond-to('tablet') { grid-template-columns: repeat(6, 1fr); }
+}
+
+// -------------------------------------------------------------
+//  Product carousel / grid section
+// -------------------------------------------------------------
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-4;
+
+  @include respond-to('mobile') { gap: $space-5; }
+  @include respond-to('tablet')  { grid-template-columns: repeat(3, 1fr); }
+  @include respond-to('laptop')  { grid-template-columns: repeat(4, 1fr); }
+  @include respond-to('desktop') { grid-template-columns: repeat(4, 1fr); }
+}
+
+// Horizontal scroll carousel (used on mobile for sections)
+.product-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(160px, 1fr);
+  gap: $space-4;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: $space-3;
+  @include custom-scrollbar;
+
+  > * { scroll-snap-align: start; }
+  @include respond-to('tablet') {
+    grid-auto-columns: minmax(220px, 1fr);
+  }
+}
+
+// Section header with "view all"
+.section-bar {
+  @include flex(row, space-between, flex-end);
+  margin-bottom: $space-5;
+  gap: $space-4;
+
+  &__view {
+    color: $secondary;
+    font-weight: $fw-semibold;
+    font-size: $fs-sm;
+    white-space: nowrap;
+    &:hover { text-decoration: underline; }
+  }
+}
+
+// -------------------------------------------------------------
+//  Festive / collection split banners
+// -------------------------------------------------------------
+.collection-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+  @include respond-to('tablet') { grid-template-columns: 1fr 1fr; }
+}
+
+// -------------------------------------------------------------
+//  Flash sale
+// -------------------------------------------------------------
+.flash-sale {
+  @include primary-gradient;
+  border-radius: $radius-lg;
+  padding: $space-6;
+  color: #fff;
+  overflow: hidden;
+
+  &__head { @include flex(column, center, center, wrap, $space-3); text-align: center; margin-bottom: $space-5;
+    @include respond-to('tablet') { flex-direction: row; justify-content: space-between; text-align: left; } }
+  &__title { color: #fff; display: flex; align-items: center; gap: $space-2; i { color: $accent; } }
+}
+
+// Countdown timer
+.countdown {
+  display: flex;
+  gap: $space-2;
+  &__unit {
+    @include flex(column, center, center);
+    min-width: 56px;
+    padding: $space-2;
+    background: rgba(#fff, 0.12);
+    border-radius: $radius;
+    span:first-child { font-size: $fs-xl; font-weight: $fw-bold; font-family: $font-heading; }
+    span:last-child { font-size: $fs-xs; text-transform: uppercase; opacity: 0.8; }
+  }
+}
+
+// -------------------------------------------------------------
+//  Instagram feed grid
+// -------------------------------------------------------------
+.insta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-2;
+  @include respond-to('tablet') { grid-template-columns: repeat(6, 1fr); }
+}
+
+// -------------------------------------------------------------
+//  Newsletter section
+// -------------------------------------------------------------
+.newsletter {
+  @include gold-gradient;
+  border-radius: $radius-lg;
+  padding: $space-7 $space-5;
+  text-align: center;
+  color: #fff;
+
+  h2 { color: #fff; }
+  p { color: rgba(#fff, 0.9); max-width: 48ch; margin-inline: auto; }
+  .newsletter-form { margin-inline: auto; margin-top: $space-5; }
+}

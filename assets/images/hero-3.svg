@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620" role="img" aria-label="Everyday ethnic wear">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#683d2c"/><stop offset="1" stop-color="#301540"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.74" cy="0.5" r="0.55">
+      <stop offset="0" stop-color="#f2c662" stop-opacity="0.26"/><stop offset="1" stop-color="#f2c662" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="620" fill="url(#bg)"/>
+  <rect width="1600" height="620" fill="url(#glow)"/>
+  <g fill="none" stroke="#f2c662">
+    <circle cx="1180" cy="300" r="240" opacity="0.12" stroke-dasharray="2 16"/>
+    <circle cx="1180" cy="300" r="195" opacity="0.18"/>
+    <circle cx="1180" cy="300" r="150" opacity="0.10" stroke-dasharray="6 10"/>
+  </g>
+  <g transform="translate(1180,455) scale(1.12)">
+    <path d="M0,-150 a26,26 0 1,0 0.1,0 z M-20,-122 C-26,-98 -22,-72 -18,-52 L-96,150 Q0,202 96,150 L18,-52 C22,-72 26,-98 20,-122 Q0,-136 -20,-122 Z" fill="#000000" opacity="0.20"/>
+    <path d="M16,-112 Q150,-30 96,150" fill="none" stroke="#f2c662" stroke-width="3" opacity="0.45"/>
+  </g>
+  <g fill="#f2c662" opacity="0.65">
+    <circle cx="970" cy="170" r="3"/><circle cx="1350" cy="470" r="4"/><circle cx="1030" cy="500" r="3"/>
+  </g>
+</svg>

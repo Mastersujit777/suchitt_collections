@@ -1,0 +1,173 @@
+// =============================================================
+//  PAGES / ACCOUNT MODULE + AUTH + BLOG + STATIC
+// =============================================================
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Account two-column layout
+.account {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+  @include respond-to('laptop') { grid-template-columns: 270px 1fr; align-items: start; }
+}
+
+.account-panel {
+  @include card-surface;
+  padding: $space-5;
+  @include respond-to('tablet') { padding: $space-6; }
+}
+
+// Dashboard stat cards
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-4;
+  @include respond-to('tablet') { grid-template-columns: repeat(4, 1fr); }
+}
+.stat-card {
+  padding: $space-4;
+  border-radius: $radius;
+  @include gold-gradient;
+  color: #fff;
+  &:nth-child(2) { @include primary-gradient; }
+  &:nth-child(3) { background: $brown; }
+  &:nth-child(4) { background: $maroon; }
+  &__num { font-size: $fs-2xl; font-family: $font-heading; font-weight: $fw-bold; }
+  &__label { font-size: $fs-xs; opacity: 0.9; }
+}
+
+// Order row card
+.order-card {
+  border: 1px solid $border-color;
+  border-radius: $radius;
+  overflow: hidden;
+  margin-bottom: $space-4;
+
+  &__head {
+    @include flex(row, space-between, center, wrap, $space-3);
+    padding: $space-3 $space-4;
+    background: $surface-alt;
+    font-size: $fs-sm;
+  }
+  &__id { font-weight: $fw-semibold; color: $primary; }
+  &__body { padding: $space-4; display: flex; gap: $space-4; flex-wrap: wrap; }
+  &__product { display: flex; gap: $space-3; align-items: center; flex: 1; min-width: 220px;
+    img { width: 60px; border-radius: $radius; @include aspect(3/4); } }
+}
+
+// Status pill
+.status {
+  padding: 3px 12px;
+  font-size: $fs-xs;
+  font-weight: $fw-semibold;
+  border-radius: $radius-pill;
+  &--delivered { background: rgba($success, 0.15); color: $success; }
+  &--shipped   { background: rgba($info, 0.15); color: $info; }
+  &--processing{ background: rgba($warning, 0.18); color: shade($warning, 15%); }
+  &--cancelled { background: rgba($danger, 0.12); color: $danger; }
+}
+
+// Address card
+.address-card {
+  position: relative;
+  padding: $space-4;
+  border: 1.5px solid $border-color;
+  border-radius: $radius;
+  &.is-default { border-color: $secondary; }
+  &__tag { position: absolute; top: $space-3; right: $space-3; }
+  &__name { font-weight: $fw-semibold; color: $primary; }
+  &__text { font-size: $fs-sm; color: $muted; margin-block: $space-2; }
+  &__actions { display: flex; gap: $space-3; font-size: $fs-sm; a { color: $secondary; } }
+}
+
+// -------------------------------------------------------------
+//  AUTH pages
+// -------------------------------------------------------------
+.auth {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 70vh;
+  @include respond-to('laptop') { grid-template-columns: 1fr 1fr; }
+
+  &__visual {
+    display: none;
+    position: relative;
+    @include respond-to('laptop') { display: block; }
+    img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    &::after { content:''; position:absolute; inset:0; background: linear-gradient(160deg, rgba($primary,.4), rgba($maroon,.6)); }
+  }
+  &__form { @include flex(column, center, stretch); padding: $space-6;
+    @include respond-to('tablet') { padding: $space-8; } }
+  &__inner { width: 100%; max-width: 400px; margin-inline: auto; }
+  &__title { margin-bottom: $space-2; }
+  &__sub { color: $muted; margin-bottom: $space-5; }
+  &__divider { @include flex(row, center, center); gap: $space-3; margin-block: $space-5; color: $muted; font-size: $fs-sm;
+    &::before, &::after { content:''; flex:1; height:1px; background: $border-color; } }
+  &__social { display: flex; gap: $space-3; }
+  &__foot { text-align: center; margin-top: $space-5; font-size: $fs-sm; color: $muted; a { color: $secondary; font-weight: $fw-medium; } }
+}
+
+// -------------------------------------------------------------
+//  BLOG
+// -------------------------------------------------------------
+.blog-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+  @include respond-to('mobile') { grid-template-columns: repeat(2, 1fr); }
+  @include respond-to('laptop') { grid-template-columns: repeat(3, 1fr); }
+}
+.blog-article {
+  max-width: 760px;
+  margin-inline: auto;
+  &__hero { @include aspect(16/9); border-radius: $radius-lg; margin-bottom: $space-5; }
+  &__meta { display: flex; gap: $space-3; color: $muted; font-size: $fs-sm; margin-bottom: $space-3; }
+  h2 { margin-block: $space-5 $space-3; }
+  p { color: $text-dark; line-height: $lh-loose; }
+  blockquote { border-left: 4px solid $secondary; padding: $space-3 $space-5; margin-block: $space-5; font-family: $font-heading; font-size: $fs-lg; color: $primary; font-style: italic; }
+}
+
+// -------------------------------------------------------------
+//  STATIC / CONTACT / FAQ
+// -------------------------------------------------------------
+.page-hero {
+  @include primary-gradient;
+  color: #fff;
+  text-align: center;
+  padding-block: $space-8;
+  h1 { color: #fff; }
+  p { color: rgba(#fff, 0.85); max-width: 56ch; margin-inline: auto; }
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+  @include respond-to('laptop') { grid-template-columns: 1fr 1.4fr; }
+}
+.contact-info-card {
+  @include card-surface; padding: $space-5;
+  display: flex; gap: $space-3; align-items: flex-start;
+  i { font-size: $fs-xl; color: $secondary; }
+}
+
+.faq-search { max-width: 520px; margin: 0 auto $space-6; }
+
+// Prose for legal pages
+.prose {
+  max-width: 800px;
+  margin-inline: auto;
+  h2 { margin-block: $space-6 $space-3; }
+  h3 { margin-block: $space-5 $space-2; font-size: $fs-md; }
+  p, li { color: $text-dark; line-height: $lh-loose; }
+  ul, ol { padding-left: $space-5; margin-bottom: $space-4; }
+  li { margin-bottom: $space-2; }
+}
+
+// 404
+.error-page {
+  text-align: center;
+  padding-block: $space-9;
+  &__code { font-family: $font-heading; font-size: clamp(5rem, 20vw, 10rem); line-height: 1; @include gold-gradient; -webkit-background-clip: text; background-clip: text; color: transparent; }
+}

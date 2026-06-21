@@ -1,0 +1,92 @@
+// =============================================================
+//  BASE / TYPOGRAPHY
+//  Global type rules for Suchitt Collections.
+// =============================================================
+@use '../abstracts/variables' as *;
+@use '../abstracts/functions' as *;
+
+body {
+  font-family: $font-body;
+  font-size: $fs-base;
+  font-weight: $fw-regular;
+}
+
+// Headings use the elegant serif display face
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: $font-heading;
+  font-weight: $fw-semibold;
+  color: $primary;
+  letter-spacing: 0.2px;
+}
+
+h1, .h1 { font-size: fluid($fs-2xl, $fs-4xl); }
+h2, .h2 { font-size: fluid($fs-xl, $fs-3xl); }
+h3, .h3 { font-size: fluid($fs-lg, $fs-2xl); }
+h4, .h4 { font-size: $fs-xl; }
+h5, .h5 { font-size: $fs-lg; }
+h6, .h6 { font-size: $fs-md; }
+
+p {
+  margin-bottom: $space-4;
+  color: $text-dark;
+}
+
+p:last-child { margin-bottom: 0; }
+
+a {
+  transition: color $transition-fast;
+  &:hover { color: $secondary; }
+}
+
+small { font-size: $fs-sm; }
+strong, b { font-weight: $fw-semibold; }
+
+// Decorative section eyebrow label
+.eyebrow {
+  display: inline-block;
+  font-family: $font-body;
+  font-size: $fs-sm;
+  font-weight: $fw-semibold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: $secondary;
+  margin-bottom: $space-2;
+}
+
+// Section title with underline flourish
+.section-title {
+  font-family: $font-heading;
+  font-size: fluid($fs-xl, $fs-3xl);
+  color: $primary;
+  text-align: center;
+
+  &--left { text-align: left; }
+}
+
+// Lead / intro paragraph
+.lead {
+  font-size: $fs-md;
+  font-weight: $fw-light;
+  color: $muted;
+}
+
+// Price typography helpers
+.price {
+  font-weight: $fw-semibold;
+  color: $primary;
+
+  &__current { color: $primary; }
+  &__old {
+    color: $muted;
+    text-decoration: line-through;
+    font-weight: $fw-regular;
+    margin-left: $space-2;
+  }
+  &__off {
+    color: $success;
+    font-weight: $fw-medium;
+    margin-left: $space-2;
+    font-size: $fs-sm;
+  }
+}

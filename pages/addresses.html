@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Addresses — Suchitt Collections</title>
+  <meta name="description" content="Manage your saved delivery addresses." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body data-page="addresses">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div id="site-header"></div>
+  <script src="../assets/js/partials.js"></script>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb"><span class="breadcrumb__item"><a href="home.html">Home</a></span><span class="breadcrumb__item"><a href="profile.html">My Account</a></span><span class="breadcrumb__item is-active">Addresses</span></nav>
+      <h1 class="mb-4">Saved Addresses</h1>
+
+      <div class="account">
+        <div id="account-sidebar"></div>
+        <div class="account-panel">
+          <div class="flex-between mb-4">
+            <h2>Your Addresses</h2>
+            <button class="btn btn--gold btn--sm" data-modal-open="#addrModal"><i class="bi bi-plus-lg"></i> Add New</button>
+          </div>
+
+          <div class="product-grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
+            <div class="address-card is-default">
+              <span class="address-card__tag badge badge--gold">Default</span>
+              <div class="address-card__name">Ananya Sharma · Home</div>
+              <div class="address-card__text">12 Rose Villa, MG Road, Bengaluru, Karnataka 560001<br>+91 98765 43210</div>
+              <div class="address-card__actions"><a href="#">Edit</a><a href="#">Remove</a></div>
+            </div>
+            <div class="address-card">
+              <div class="address-card__name">Ananya Sharma · Office</div>
+              <div class="address-card__text">4th Floor, Tech Park, Whitefield, Bengaluru, Karnataka 560066<br>+91 98765 43210</div>
+              <div class="address-card__actions"><a href="#">Edit</a><a href="#">Set Default</a><a href="#">Remove</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add address modal -->
+  <div class="modal" id="addrModal">
+    <div class="modal__dialog">
+      <div class="modal__header"><h3>Add New Address</h3><button class="modal__close" data-modal-close aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
+      <div class="modal__body">
+        <form data-validate data-demo="Address saved!">
+          <div class="form-group"><label class="form-label">Full Name <span class="req">*</span></label><input class="form-control" required /></div>
+          <div class="form-group"><label class="form-label">Phone <span class="req">*</span></label><input class="form-control" type="tel" required /></div>
+          <div class="form-group"><label class="form-label">Address <span class="req">*</span></label><textarea class="form-control" required></textarea></div>
+          <div class="form-group--inline">
+            <div class="form-group w-100"><label class="form-label">City <span class="req">*</span></label><input class="form-control" required /></div>
+            <div class="form-group w-100"><label class="form-label">Pincode <span class="req">*</span></label><input class="form-control" maxlength="6" required /></div>
+          </div>
+          <button type="submit" class="btn btn--gold btn--block">Save Address</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/wishlist.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

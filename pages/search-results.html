@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search Results — Suchitt Collections</title>
+  <meta name="description" content="Search results for ethnic wear at Suchitt Collections." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body data-page="">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div id="site-header"></div>
+  <script src="../assets/js/partials.js"></script>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb"><span class="breadcrumb__item"><a href="home.html">Home</a></span><span class="breadcrumb__item is-active">Search</span></nav>
+
+      <!-- Big search bar -->
+      <form class="search-field mb-4" action="search-results.html" style="max-width:640px;margin-inline:0">
+        <input type="search" name="q" placeholder="Search for sarees, kurtis, lehengas…" data-search-input />
+        <button class="search-field__btn" type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
+      </form>
+
+      <h1 class="mb-2">Search Results <span class="text-muted" style="font-size:1rem" data-search-term></span></h1>
+
+      <!-- Suggestions -->
+      <div class="search-popup__suggestions mb-5">
+        <a href="search-results.html?q=saree">Sarees</a>
+        <a href="search-results.html?q=kurti">Kurtis</a>
+        <a href="search-results.html?q=lehenga">Lehengas</a>
+        <a href="search-results.html?q=anarkali">Anarkali</a>
+        <a href="search-results.html?q=silk">Silk</a>
+      </div>
+
+      <div class="category-layout">
+        <aside class="filter-sidebar">
+          <div class="filter-sidebar__header"><h3>Filters</h3><button class="filter-sidebar__clear" data-clear-filters>Clear</button>
+            <button class="header__action d-lg-none" data-close style="margin-left:auto"><i class="bi bi-x-lg"></i></button></div>
+          <div class="filter-sidebar__group">
+            <button class="filter-sidebar__group-title">Price <i class="bi bi-chevron-down"></i></button>
+            <div class="filter-sidebar__group-body"><div class="price-range">
+              <input type="range" min="500" max="20000" step="500" value="20000" data-price-max class="w-100" />
+              <div class="price-range__inputs"><span>₹500</span><span class="price-range__sep">—</span><span data-price-label>₹20,000</span></div>
+            </div></div>
+          </div>
+          <div class="filter-sidebar__group">
+            <button class="filter-sidebar__group-title">Fabric <i class="bi bi-chevron-down"></i></button>
+            <div class="filter-sidebar__group-body">
+              <label class="check"><input type="checkbox" name="fabric" value="Cotton" /><span class="check__box"><i class="bi bi-check-lg"></i></span> Cotton</label>
+              <label class="check"><input type="checkbox" name="fabric" value="Georgette" /><span class="check__box"><i class="bi bi-check-lg"></i></span> Georgette</label>
+              <label class="check"><input type="checkbox" name="fabric" value="Velvet" /><span class="check__box"><i class="bi bi-check-lg"></i></span> Velvet</label>
+            </div>
+          </div>
+        </aside>
+
+        <div>
+          <div class="shop-toolbar">
+            <span class="shop-toolbar__count"><strong data-result-count>0</strong> results</span>
+            <div class="shop-toolbar__sort"><label for="sort">Sort:</label>
+              <select id="sort" class="form-control" data-sort>
+                <option value="popular">Popularity</option><option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option><option value="rating">Rating</option></select></div>
+          </div>
+          <div class="product-grid" data-product-grid></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-filter-bar">
+      <button class="btn btn--outline btn--block" data-open="filters"><i class="bi bi-sliders"></i> Filters</button>
+      <button class="btn btn--gold btn--block" onclick="document.getElementById('sort').focus()"><i class="bi bi-sort-down"></i> Sort</button>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/filters.js"></script>
+  <script src="../assets/js/wishlist.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search).get('q') || '';
+      var input = document.querySelector('[data-search-input]'); if (input) input.value = q;
+      var term = document.querySelector('[data-search-term]'); if (term && q) term.textContent = 'for "' + q + '"';
+    })();
+  </script>
+</body>
+</html>

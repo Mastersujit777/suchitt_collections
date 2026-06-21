@@ -1,0 +1,80 @@
+// =============================================================
+//  PAGES / CART
+// =============================================================
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.cart {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+  @include respond-to('laptop') { grid-template-columns: 1fr 360px; align-items: start; }
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: $space-4;
+  padding: $space-4;
+  background: $surface;
+  border: 1px solid $border-color;
+  border-radius: $radius;
+
+  @include respond-to('mobile') { grid-template-columns: 110px 1fr; }
+
+  &__img { @include aspect(3 / 4); border-radius: $radius; }
+  &__body { display: flex; flex-direction: column; gap: $space-2; }
+  &__top { @include flex(row, space-between, flex-start); gap: $space-3; }
+  &__brand { font-size: $fs-xs; text-transform: uppercase; color: $muted; }
+  &__title { font-size: $fs-sm; font-weight: $fw-medium; }
+  &__meta { display: flex; gap: $space-3; font-size: $fs-xs; color: $muted; }
+  &__remove { color: $muted; &:hover { color: $danger; } }
+  &__bottom { @include flex(row, space-between, center); margin-top: auto; flex-wrap: wrap; gap: $space-3; }
+  &__price { font-weight: $fw-bold; color: $primary; .was { font-weight: $fw-regular; color: $muted; text-decoration: line-through; font-size: $fs-xs; margin-left: $space-1; } }
+}
+
+// Order summary card
+.summary {
+  @include card-surface;
+  padding: $space-5;
+  position: sticky;
+  top: calc(#{$header-height} + #{$space-4});
+
+  &__title { font-size: $fs-lg; margin-bottom: $space-4; padding-bottom: $space-3; border-bottom: 1px solid $border-color; }
+  &__row { @include flex(row, space-between, center); padding-block: $space-2; font-size: $fs-sm;
+    span:last-child { font-weight: $fw-medium; }
+    &--free span:last-child { color: $success; } }
+  &__total {
+    @include flex(row, space-between, center);
+    margin-top: $space-3; padding-top: $space-3;
+    border-top: 1px solid $border-color;
+    font-size: $fs-md; font-weight: $fw-bold; color: $primary;
+  }
+}
+
+// Coupon box
+.coupon {
+  display: flex;
+  gap: $space-2;
+  margin-block: $space-4;
+  &__field { flex: 1; }
+}
+.coupon-list { display: flex; flex-direction: column; gap: $space-2; }
+.coupon-card {
+  @include flex(row, space-between, center);
+  padding: $space-3 $space-4;
+  border: 1px dashed $gold-light;
+  border-radius: $radius;
+  background: rgba($accent, 0.08);
+  &__code { font-weight: $fw-bold; color: $gold-dark; letter-spacing: 1px; }
+  &__desc { font-size: $fs-xs; color: $muted; }
+}
+
+// Empty state
+.empty-state {
+  text-align: center;
+  padding: $space-8 $space-4;
+  i { font-size: 4rem; color: $gold-light; }
+  h3 { margin-block: $space-3; }
+  p { color: $muted; margin-bottom: $space-5; }
+}

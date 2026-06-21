@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620" role="img" aria-label="Bridal couture collection">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#301540"/><stop offset="1" stop-color="#3e1a27"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.76" cy="0.5" r="0.55">
+      <stop offset="0" stop-color="#dfb574" stop-opacity="0.30"/><stop offset="1" stop-color="#dfb574" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="620" fill="url(#bg)"/>
+  <rect width="1600" height="620" fill="url(#glow)"/>
+  <g fill="none" stroke="#f2c662">
+    <circle cx="1190" cy="300" r="240" opacity="0.12" stroke-dasharray="2 16"/>
+    <circle cx="1190" cy="300" r="195" opacity="0.18"/>
+    <circle cx="1190" cy="300" r="150" opacity="0.10" stroke-dasharray="6 10"/>
+  </g>
+  <g transform="translate(1190,455) scale(1.15)">
+    <path d="M0,-150 a26,26 0 1,0 0.1,0 z M-20,-122 C-26,-98 -22,-72 -18,-52 L-96,150 Q0,202 96,150 L18,-52 C22,-72 26,-98 20,-122 Q0,-136 -20,-122 Z" fill="#000000" opacity="0.22"/>
+    <path d="M-16,-112 Q-150,-30 -96,150" fill="none" stroke="#f2c662" stroke-width="3" opacity="0.5"/>
+  </g>
+  <g fill="#f2c662" opacity="0.7">
+    <circle cx="980" cy="160" r="3"/><circle cx="1370" cy="450" r="4"/><circle cx="1040" cy="490" r="3"/><circle cx="1300" cy="150" r="3"/>
+  </g>
+</svg>

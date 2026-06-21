@@ -1,0 +1,134 @@
+// =============================================================
+//  ABSTRACTS / VARIABLES
+//  Suchitt Collections — Global design tokens
+//  Single source of truth for colours, typography, spacing,
+//  breakpoints, z-index layers and shared sizing.
+// =============================================================
+
+// -------------------------------------------------------------
+//  1. BRAND COLOUR PALETTE
+// -------------------------------------------------------------
+$primary:      #301540; // Deep royal purple — brand core
+$secondary:    #db9c36; // Warm gold — primary accent / CTAs
+$accent:       #f2c662; // Light gold — highlights / badges
+$gold-dark:    #c47d2a; // Darker gold — hovers / borders
+$gold-light:   #dfb574; // Soft gold — subtle fills
+$brown:        #683d2c; // Earthy brown — ethnic warmth
+$maroon:       #3e1a27; // Deep maroon — footer / overlays
+$background:   #faf7f2; // Page background — warm ivory
+$text-dark:    #2b2b2b; // Primary text
+$text-light:   #ffffff; // Inverted text
+
+// -------------------------------------------------------------
+//  2. SEMANTIC / STATE COLOURS
+// -------------------------------------------------------------
+$success:      #2e7d52;
+$danger:       #c0392b;
+$warning:      #e0a800;
+$info:         #2c6fa6;
+
+$muted:        #8a8a8a;
+$border-color: #e7e0d6;
+$surface:      #ffffff;
+$surface-alt:  #f4eee4;
+
+// -------------------------------------------------------------
+//  3. TYPOGRAPHY
+// -------------------------------------------------------------
+$font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+$font-body:    'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+$fs-root:      16px;   // Base for rem calculations
+
+// Modular type scale
+$fs-xs:        0.75rem;   // 12px
+$fs-sm:        0.875rem;  // 14px
+$fs-base:      1rem;      // 16px
+$fs-md:        1.125rem;  // 18px
+$fs-lg:        1.25rem;   // 20px
+$fs-xl:        1.5rem;    // 24px
+$fs-2xl:       2rem;      // 32px
+$fs-3xl:       2.5rem;    // 40px
+$fs-4xl:       3rem;      // 48px
+
+$fw-light:     300;
+$fw-regular:   400;
+$fw-medium:    500;
+$fw-semibold:  600;
+$fw-bold:      700;
+
+$lh-tight:     1.2;
+$lh-base:      1.6;
+$lh-loose:     1.8;
+
+// -------------------------------------------------------------
+//  4. SPACING SCALE  (8px rhythm)
+// -------------------------------------------------------------
+$space-1:  0.25rem;  //  4px
+$space-2:  0.5rem;   //  8px
+$space-3:  0.75rem;  // 12px
+$space-4:  1rem;     // 16px
+$space-5:  1.5rem;   // 24px
+$space-6:  2rem;     // 32px
+$space-7:  3rem;     // 48px
+$space-8:  4rem;     // 64px
+$space-9:  6rem;     // 96px
+
+// -------------------------------------------------------------
+//  5. BORDERS, RADIUS & SHADOWS
+// -------------------------------------------------------------
+$radius-sm:   4px;
+$radius:      8px;
+$radius-lg:   16px;
+$radius-pill: 999px;
+$radius-circle: 50%;
+
+$shadow-sm:   0 1px 3px rgba(48, 21, 64, 0.06);
+$shadow:      0 4px 16px rgba(48, 21, 64, 0.08);
+$shadow-lg:   0 12px 32px rgba(48, 21, 64, 0.12);
+$shadow-gold: 0 8px 24px rgba(219, 156, 54, 0.25);
+
+// -------------------------------------------------------------
+//  6. RESPONSIVE BREAKPOINTS
+// -------------------------------------------------------------
+$mobile:   576px;
+$tablet:   768px;
+$laptop:   992px;
+$desktop:  1200px;
+$wide:     1400px;
+
+// Map used by the `respond-to` mixin
+$breakpoints: (
+  'mobile':  $mobile,
+  'tablet':  $tablet,
+  'laptop':  $laptop,
+  'desktop': $desktop,
+  'wide':    $wide,
+);
+
+// -------------------------------------------------------------
+//  7. LAYOUT
+// -------------------------------------------------------------
+$container-max:   1320px;
+$container-pad:   1rem;
+$header-height:   72px;
+$announcement-h:  40px;
+
+// -------------------------------------------------------------
+//  8. Z-INDEX LAYERS
+// -------------------------------------------------------------
+$z-base:        1;
+$z-dropdown:    1000;
+$z-sticky:      1020;
+$z-fixed:       1030;
+$z-drawer:      1040;
+$z-modal:       1050;
+$z-toast:       1060;
+$z-tooltip:     1070;
+
+// -------------------------------------------------------------
+//  9. TRANSITIONS
+// -------------------------------------------------------------
+$transition-fast: 0.15s ease;
+$transition:      0.25s ease;
+$transition-slow: 0.4s ease;

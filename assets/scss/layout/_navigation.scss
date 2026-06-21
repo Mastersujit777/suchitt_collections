@@ -1,0 +1,233 @@
+// =============================================================
+//  LAYOUT / NAVIGATION
+//  Desktop mega-nav + mobile off-canvas drawer + search popup.
+// =============================================================
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// -------------------------------------------------------------
+//  Desktop navigation bar
+// -------------------------------------------------------------
+.nav {
+  display: none;
+  background: $surface;
+  border-bottom: 1px solid $border-color;
+
+  @include respond-to('laptop') { display: block; }
+
+  &__inner {
+    @include container;
+    display: flex;
+    justify-content: center;
+    gap: $space-6;
+  }
+
+  &__item { position: relative; }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-1;
+    padding: $space-4 0;
+    font-size: $fs-sm;
+    font-weight: $fw-medium;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: $text-dark;
+    transition: color $transition-fast;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 0; height: 2px;
+      @include gold-gradient;
+      transition: width $transition;
+    }
+
+    &:hover,
+    &.is-active {
+      color: $primary;
+      &::after { width: 100%; }
+    }
+  }
+
+  // Highlighted (sale) link
+  &__link--sale { color: $danger; }
+
+  // Mega dropdown
+  &__mega {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    min-width: 560px;
+    padding: $space-5;
+    background: $surface;
+    border: 1px solid $border-color;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-lg;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-5;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity $transition, transform $transition, visibility $transition;
+    z-index: $z-dropdown;
+  }
+
+  &__item:hover &__mega,
+  &__item:focus-within &__mega {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  &__col-title {
+    font-family: $font-heading;
+    font-size: $fs-base;
+    color: $primary;
+    margin-bottom: $space-3;
+    padding-bottom: $space-2;
+    border-bottom: 1px solid $border-color;
+  }
+
+  &__sublink {
+    display: block;
+    padding: $space-1 0;
+    font-size: $fs-sm;
+    color: $muted;
+    transition: color $transition-fast, padding-left $transition-fast;
+    &:hover { color: $secondary; padding-left: $space-2; }
+  }
+}
+
+// -------------------------------------------------------------
+//  Mobile off-canvas drawer
+// -------------------------------------------------------------
+.mobile-nav {
+  position: fixed;
+  top: 0; left: 0;
+  width: min(86vw, 360px);
+  height: 100dvh;
+  background: $surface;
+  box-shadow: $shadow-lg;
+  transform: translateX(-100%);
+  transition: transform $transition-slow;
+  z-index: $z-drawer;
+  display: flex;
+  flex-direction: column;
+  @include custom-scrollbar;
+
+  &.is-open { transform: translateX(0); }
+
+  &__header {
+    @include flex(row, space-between, center);
+    padding: $space-4;
+    @include primary-gradient;
+    color: $text-light;
+
+    .header__logo { color: #fff; span { color: $accent; } }
+  }
+
+  &__close {
+    @include flex-center;
+    width: 40px; height: 40px;
+    color: #fff;
+    font-size: $fs-xl;
+    border-radius: $radius-circle;
+    &:hover { background: rgba(#fff, 0.15); }
+  }
+
+  &__body {
+    flex: 1;
+    overflow-y: auto;
+    padding: $space-3 0;
+  }
+
+  &__link {
+    @include flex(row, space-between, center);
+    padding: $space-4 $space-5;
+    font-weight: $fw-medium;
+    border-bottom: 1px solid $border-color;
+    transition: background $transition-fast;
+    &:hover { background: $surface-alt; }
+
+    i { color: $muted; transition: transform $transition; }
+    &.is-expanded i { transform: rotate(90deg); }
+  }
+
+  // Nested submenu (accordion)
+  &__submenu {
+    max-height: 0;
+    overflow: hidden;
+    background: $surface-alt;
+    transition: max-height $transition-slow;
+
+    a {
+      display: block;
+      padding: $space-3 $space-7;
+      font-size: $fs-sm;
+      color: $muted;
+      &:hover { color: $secondary; }
+    }
+  }
+
+  &__footer {
+    padding: $space-4 $space-5;
+    border-top: 1px solid $border-color;
+    display: flex;
+    gap: $space-3;
+  }
+}
+
+// -------------------------------------------------------------
+//  Search popup overlay
+// -------------------------------------------------------------
+.search-popup {
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal;
+  background: rgba($maroon, 0.55);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity $transition, visibility $transition;
+
+  &.is-open { opacity: 1; visibility: visible; }
+
+  &__panel {
+    background: $surface;
+    padding: $space-6 $space-4;
+    transform: translateY(-100%);
+    transition: transform $transition-slow;
+  }
+  &.is-open &__panel { transform: translateY(0); }
+
+  &__inner { @include container(720px); }
+
+  &__close {
+    position: absolute;
+    top: $space-4; right: $space-4;
+    @include flex-center;
+    width: 44px; height: 44px;
+    color: #fff;
+    font-size: $fs-xl;
+  }
+
+  &__suggestions {
+    margin-top: $space-4;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+
+    a {
+      padding: $space-2 $space-4;
+      font-size: $fs-sm;
+      background: $surface-alt;
+      border-radius: $radius-pill;
+      color: $primary;
+      &:hover { @include gold-gradient; color: #fff; }
+    }
+  }
+}

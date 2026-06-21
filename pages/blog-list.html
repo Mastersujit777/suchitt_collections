@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Style Journal — Suchitt Collections Blog</title>
+  <meta name="description" content="Fashion tips, styling guides and ethnic wear inspiration from the Suchitt Style Journal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body data-page="blog">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div id="site-header"></div>
+  <script src="../assets/js/partials.js"></script>
+
+  <main id="main">
+    <div class="page-hero">
+      <div class="container"><span class="eyebrow" style="color:#f2c662">Suchitt Style Journal</span><h1>The Blog</h1><p>Styling guides, fabric care and ethnic-wear inspiration for the modern Indian woman.</p></div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="blog-grid" data-blog-grid></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/wishlist.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var D = window.SUCHITT_DATA; if (!D) return;
+      document.querySelector('[data-blog-grid]').innerHTML = D.BLOGS.map(function (b) {
+        return '<article class="blog-card">' +
+          '<a href="blog-details.html?id=' + b.id + '"><img class="blog-card__img" src="' + b.img + '" alt="' + b.title + '"></a>' +
+          '<div class="blog-card__body">' +
+            '<div class="blog-card__meta"><span><i class="bi bi-tag"></i> ' + b.category + '</span><span><i class="bi bi-calendar3"></i> ' + b.date + '</span></div>' +
+            '<h3 class="blog-card__title"><a href="blog-details.html?id=' + b.id + '">' + b.title + '</a></h3>' +
+            '<p class="blog-card__excerpt">' + b.excerpt + '</p>' +
+            '<a class="blog-card__link" href="blog-details.html?id=' + b.id + '">Read More <i class="bi bi-arrow-right"></i></a>' +
+          '</div></article>';
+      }).join('');
+    });
+  </script>
+</body>
+</html>

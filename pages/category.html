@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Ethnic Wear — Suchitt Collections</title>
+  <meta name="description" content="Browse our full range of sarees, kurtis, lehengas and suits. Filter by price, colour, fabric, size & occasion." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <div class="announcement"><div class="announcement__track">
+    <span class="announcement__item"><i class="bi bi-truck"></i> Free shipping above ₹1499</span>
+    <span class="announcement__item"><i class="bi bi-gift"></i> Code <strong>FESTIVE15</strong> · 15% off</span>
+    <span class="announcement__item"><i class="bi bi-arrow-repeat"></i> Easy 7-day returns</span>
+  </div></div>
+
+  <header class="header">
+    <div class="header__inner">
+      <div class="header__left d-flex gap-2" style="align-items:center">
+        <button class="header__action header__toggle" data-open="mobile-nav" aria-label="Open menu"><i class="bi bi-list"></i></button>
+        <a href="home.html" class="header__logo">Suchitt<span>.</span></a>
+      </div>
+      <div class="header__search">
+        <form class="search-field" role="search" action="search-results.html">
+          <input type="search" name="q" placeholder="Search for sarees, kurtis, lehengas…" aria-label="Search" />
+          <button class="search-field__btn" type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
+        </form>
+      </div>
+      <div class="header__actions">
+        <button class="header__action d-lg-none" data-open="search" aria-label="Search"><i class="bi bi-search"></i></button>
+        <a href="login.html" class="header__action" aria-label="Account"><i class="bi bi-person"></i></a>
+        <a href="wishlist.html" class="header__action" aria-label="Wishlist"><i class="bi bi-heart"></i><span class="header__action__count" data-wishlist-count style="display:none">0</span></a>
+        <a href="cart.html" class="header__action" aria-label="Cart"><i class="bi bi-bag"></i><span class="header__action__count" data-cart-count style="display:none">0</span></a>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Primary"><ul class="nav__inner">
+      <li class="nav__item"><a class="nav__link" href="home.html">Home</a></li>
+      <li class="nav__item"><a class="nav__link" href="category.html?category=sarees">Sarees</a></li>
+      <li class="nav__item"><a class="nav__link" href="category.html?category=kurtis">Kurtis</a></li>
+      <li class="nav__item"><a class="nav__link" href="category.html?category=lehengas">Lehengas</a></li>
+      <li class="nav__item"><a class="nav__link" href="category.html?category=suits">Suits</a></li>
+      <li class="nav__item"><a class="nav__link" href="category.html?category=gowns">Gowns</a></li>
+      <li class="nav__item"><a class="nav__link" href="blog-list.html">Blog</a></li>
+      <li class="nav__item"><a class="nav__link nav__link--sale" href="offers.html">Offers</a></li>
+    </ul></nav>
+  </header>
+
+  <aside class="mobile-nav">
+    <div class="mobile-nav__header"><a href="home.html" class="header__logo">Suchitt<span>.</span></a>
+      <button class="mobile-nav__close" data-close aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
+    <nav class="mobile-nav__body">
+      <a class="mobile-nav__link" href="home.html">Home</a>
+      <a class="mobile-nav__link" href="category.html?category=sarees">Sarees</a>
+      <a class="mobile-nav__link" href="category.html?category=kurtis">Kurtis</a>
+      <a class="mobile-nav__link" href="category.html?category=lehengas">Lehengas</a>
+      <a class="mobile-nav__link" href="category.html?category=suits">Suits</a>
+      <a class="mobile-nav__link" href="offers.html">Offers</a>
+    </nav>
+  </aside>
+
+  <div class="search-popup"><div class="search-popup__panel"><div class="search-popup__inner">
+    <form class="search-field" action="search-results.html"><input type="search" name="q" placeholder="What are you looking for?" />
+      <button class="search-field__btn" type="submit" aria-label="Search"><i class="bi bi-search"></i></button></form>
+  </div></div><button class="search-popup__close" data-close="search" aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
+  <div class="overlay"></div>
+
+  <main id="main">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <span class="breadcrumb__item"><a href="home.html">Home</a></span>
+        <span class="breadcrumb__item is-active" data-crumb>Shop All</span>
+      </nav>
+
+      <!-- Category banner -->
+      <div class="category-banner">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='220'%3E%3Crect width='1400' height='220' fill='%23301540'/%3E%3C/svg%3E" alt="" />
+        <h1 data-cat-title>Our Collection</h1>
+        <p>Discover handcrafted ethnic wear designed for every celebration and every day.</p>
+      </div>
+    </div>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="category-layout">
+          <!-- ===== Filters sidebar ===== -->
+          <aside class="filter-sidebar" aria-label="Filters">
+            <div class="filter-sidebar__header">
+              <h3>Filters</h3>
+              <button class="filter-sidebar__clear" data-clear-filters>Clear all</button>
+              <button class="header__action d-lg-none" data-close aria-label="Close filters" style="margin-left:auto"><i class="bi bi-x-lg"></i></button>
+            </div>
+
+            <!-- Price -->
+            <div class="filter-sidebar__group">
+              <button class="filter-sidebar__group-title">Price <i class="bi bi-chevron-down"></i></button>
+              <div class="filter-sidebar__group-body">
+                <div class="price-range">
+                  <input type="range" min="500" max="20000" step="500" value="20000" data-price-max class="w-100" />
+                  <div class="price-range__inputs">
+                    <span>₹500</span><span class="price-range__sep">—</span><span data-price-label>₹20,000</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Colour -->
+            <div class="filter-sidebar__group">
+              <button class="filter-sidebar__group-title">Colour <i class="bi bi-chevron-down"></i></button>
+              <div class="filter-sidebar__group-body">
+                <div class="swatch-list">
+                  <span class="swatch" data-swatch-filter="c-maroon" style="background:#3e1a27" title="Maroon"></span>
+                  <span class="swatch" data-swatch-filter="c-gold" style="background:#db9c36" title="Gold"></span>
+                  <span class="swatch" data-swatch-filter="c-purple" style="background:#301540" title="Purple"></span>
+                  <span class="swatch" data-swatch-filter="c-teal" style="background:#1f6f6f" title="Teal"></span>
+                  <span class="swatch" data-swatch-filter="c-rose" style="background:#c97b84" title="Rose"></span>
+                  <span class="swatch" data-swatch-filter="c-green" style="background:#2e7d52" title="Green"></span>
+                </div>
+                <input type="checkbox" id="c-maroon" name="color" value="Maroon" hidden />
+                <input type="checkbox" id="c-gold" name="color" value="Gold" hidden />
+                <input type="checkbox" id="c-purple" name="color" value="Purple" hidden />
+                <input type="checkbox" id="c-teal" name="color" value="Teal" hidden />
+                <input type="checkbox" id="c-rose" name="color" value="Rose" hidden />
+                <input type="checkbox" id="c-green" name="color" value="Green" hidden />
+              </div>
+            </div>
+
+            <!-- Fabric -->
+            <div class="filter-sidebar__group">
+              <button class="filter-sidebar__group-title">Fabric <i class="bi bi-chevron-down"></i></button>
+              <div class="filter-sidebar__group-body">
+                <label class="check"><input type="checkbox" name="fabric" value="Cotton" /><span class="check__box"><i class="bi bi-check-lg"></i></span> Cotton</label>
+                <label class="check"><input type="checkbox" name="fabric" value="Banarasi Silk" /><span class="check__box"><i class="bi bi-check-lg"></i></span> Banarasi Silk</label>
+                <label class="check"><input type="checkbox" name="fabric" value="Georgette" /><span class="check__box"><i class="bi bi-check-lg"></i></span> Georgette</label>
+                <label class="check"><input type="checkbox" name="fabric" value="Chiffon" /><span class="check__box"><i class="bi bi-check-lg"></i></span> Chiffon</label>
+                <label class="check"><input type="checkbox" name="fabric" value="Velvet" /><span class="check__box"><i class="bi bi-check-lg"></i></span> Velvet</label>
+              </div>
+            </div>
+
+            <!-- Size -->
+            <div class="filter-sidebar__group">
+              <button class="filter-sidebar__group-title">Size <i class="bi bi-chevron-down"></i></button>
+              <div class="filter-sidebar__group-body">
+                <div class="size-list">
+                  <label class="size-chip"><input type="checkbox" name="size" value="S" hidden />S</label>
+                  <label class="size-chip"><input type="checkbox" name="size" value="M" hidden />M</label>
+                  <label class="size-chip"><input type="checkbox" name="size" value="L" hidden />L</label>
+                  <label class="size-chip"><input type="checkbox" name="size" value="XL" hidden />XL</label>
+                  <label class="size-chip"><input type="checkbox" name="size" value="XXL" hidden />XXL</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Occasion -->
+            <div class="filter-sidebar__group">
+              <button class="filter-sidebar__group-title">Occasion <i class="bi bi-chevron-down"></i></button>
+              <div class="filter-sidebar__group-body">
+                <label class="check"><input type="checkbox" name="occasion" value="Wedding" /><span class="check__box"><i class="bi bi-check-lg"></i></span> Wedding</label>
+                <label class="check"><input type="checkbox" name="occasion" value="Festive" /><span class="check__box"><i class="bi bi-check-lg"></i></span> Festive</label>
+                <label class="check"><input type="checkbox" name="occasion" value="Party" /><span class="check__box"><i class="bi bi-check-lg"></i></span> Party</label>
+                <label class="check"><input type="checkbox" name="occasion" value="Casual" /><span class="check__box"><i class="bi bi-check-lg"></i></span> Casual</label>
+                <label class="check"><input type="checkbox" name="occasion" value="Daily" /><span class="check__box"><i class="bi bi-check-lg"></i></span> Daily Wear</label>
+              </div>
+            </div>
+
+            <!-- Availability -->
+            <div class="filter-sidebar__group">
+              <button class="filter-sidebar__group-title">Availability <i class="bi bi-chevron-down"></i></button>
+              <div class="filter-sidebar__group-body">
+                <label class="check"><input type="checkbox" data-instock /><span class="check__box"><i class="bi bi-check-lg"></i></span> In stock only</label>
+              </div>
+            </div>
+          </aside>
+
+          <!-- ===== Product area ===== -->
+          <div>
+            <div class="shop-toolbar">
+              <span class="shop-toolbar__count"><strong data-result-count>0</strong> products</span>
+              <div class="shop-toolbar__right">
+                <div class="shop-toolbar__sort">
+                  <label for="sort">Sort:</label>
+                  <select id="sort" class="form-control" data-sort>
+                    <option value="popular">Popularity</option>
+                    <option value="newest">Newest First</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="rating">Customer Rating</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-grid" data-product-grid></div>
+
+            <!-- Pagination -->
+            <nav class="pagination" aria-label="Pagination">
+              <a class="pagination__item is-disabled" href="#" aria-label="Previous"><i class="bi bi-chevron-left"></i></a>
+              <a class="pagination__item is-active" href="#">1</a>
+              <a class="pagination__item" href="#">2</a>
+              <a class="pagination__item" href="#">3</a>
+              <span class="pagination__item is-disabled">…</span>
+              <a class="pagination__item" href="#">8</a>
+              <a class="pagination__item" href="#" aria-label="Next"><i class="bi bi-chevron-right"></i></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile filter/sort bar -->
+    <div class="mobile-filter-bar">
+      <button class="btn btn--outline btn--block" data-open="filters"><i class="bi bi-sliders"></i> Filters</button>
+      <button class="btn btn--gold btn--block" onclick="document.getElementById('sort').focus()"><i class="bi bi-sort-down"></i> Sort</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__main">
+      <div class="footer__brand"><a href="home.html" class="header__logo">Suchitt<span>.</span></a>
+        <p>Premium Indian ethnic fashion for the modern woman.</p>
+        <div class="footer__social"><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="#" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a></div>
+      </div>
+      <div><h4 class="footer__col-title">Shop</h4><ul class="footer__links"><li><a href="category.html?category=sarees">Sarees</a></li><li><a href="category.html?category=kurtis">Kurtis</a></li><li><a href="category.html?category=lehengas">Lehengas</a></li><li><a href="offers.html">Offers</a></li></ul></div>
+      <div><h4 class="footer__col-title">Help</h4><ul class="footer__links"><li><a href="contact-us.html">Contact</a></li><li><a href="faq.html">FAQ</a></li><li><a href="order-tracking.html">Track Order</a></li><li><a href="return-request.html">Returns</a></li></ul></div>
+      <div><h4 class="footer__col-title">Company</h4><ul class="footer__links"><li><a href="about-us.html">About</a></li><li><a href="blog-list.html">Blog</a></li><li><a href="privacy-policy.html">Privacy</a></li><li><a href="terms-and-conditions.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer__bottom"><div class="footer__bottom-inner"><p>&copy; 2026 Suchitt Collections. All rights reserved.</p><div class="footer__payments"><span>VISA</span><span>UPI</span><span>Mastercard</span><span>COD</span></div></div></div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/filters.js"></script>
+  <script src="../assets/js/wishlist.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    // Set category title + breadcrumb from URL
+    (function () {
+      var cat = new URLSearchParams(location.search).get('category');
+      var titles = { sarees:'Sarees', kurtis:'Kurtis', lehengas:'Lehengas', suits:'Suits', gowns:'Gowns' };
+      if (cat && titles[cat]) {
+        document.querySelector('[data-cat-title]').textContent = titles[cat] + ' Collection';
+        document.querySelector('[data-crumb]').textContent = titles[cat];
+        document.title = titles[cat] + ' — Suchitt Collections';
+      }
+    })();
+  </script>
+</body>
+</html>

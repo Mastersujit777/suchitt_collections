@@ -1,0 +1,32 @@
+// =============================================================
+//  COMPONENTS / BREADCRUMBS
+// =============================================================
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-2;
+  padding-block: $space-4;
+  font-size: $fs-sm;
+  color: $muted;
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+
+    a { color: $muted; transition: color $transition-fast; &:hover { color: $secondary; } }
+
+    &::after {
+      content: "\f285"; // chevron-right
+      font-family: "bootstrap-icons";
+      font-size: 0.7em;
+      color: $border-color;
+    }
+    &:last-child::after { display: none; }
+    &.is-active { color: $primary; font-weight: $fw-medium; }
+  }
+}

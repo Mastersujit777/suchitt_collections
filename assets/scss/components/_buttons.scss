@@ -1,0 +1,128 @@
+// =============================================================
+//  COMPONENTS / BUTTONS
+// =============================================================
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  padding: $space-3 $space-5;
+  font-family: $font-body;
+  font-size: $fs-sm;
+  font-weight: $fw-semibold;
+  line-height: 1;
+  text-align: center;
+  border-radius: $radius-pill;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background $transition, color $transition, border-color $transition,
+    transform $transition-fast, box-shadow $transition;
+  @include focus-ring;
+
+  &:active { transform: scale(0.97); }
+  &:disabled,
+  &.is-disabled { opacity: 0.55; pointer-events: none; }
+
+  i { font-size: 1.1em; }
+
+  // ---- Variants ----
+  &--primary {
+    background: $primary;
+    color: #fff;
+    &:hover { background: shade($primary, 12%); color: #fff; }
+  }
+
+  &--gold {
+    @include gold-gradient;
+    color: #fff;
+    box-shadow: $shadow-gold;
+    &:hover { filter: brightness(1.06); transform: translateY(-2px); color: #fff; }
+  }
+
+  &--outline {
+    background: transparent;
+    border-color: $primary;
+    color: $primary;
+    &:hover { background: $primary; color: #fff; }
+  }
+
+  &--outline-gold {
+    background: transparent;
+    border-color: $secondary;
+    color: $gold-dark;
+    &:hover { @include gold-gradient; color: #fff; border-color: transparent; }
+  }
+
+  &--ghost {
+    background: $surface-alt;
+    color: $primary;
+    &:hover { background: shade($surface-alt, 5%); }
+  }
+
+  &--dark {
+    background: $text-dark;
+    color: #fff;
+    &:hover { background: #000; }
+  }
+
+  &--danger {
+    background: $danger;
+    color: #fff;
+    &:hover { background: shade($danger, 10%); }
+  }
+
+  &--light {
+    background: #fff;
+    color: $primary;
+    border-color: $border-color;
+    &:hover { background: $surface-alt; }
+  }
+
+  // ---- Sizes ----
+  &--sm { padding: $space-2 $space-4; font-size: $fs-xs; }
+  &--lg { padding: $space-4 $space-6; font-size: $fs-base; }
+  &--block { width: 100%; }
+
+  // Icon-only round button
+  &--icon {
+    width: 44px; height: 44px;
+    padding: 0;
+    border-radius: $radius-circle;
+  }
+}
+
+// Quantity stepper (used in cart / product)
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid $border-color;
+  border-radius: $radius-pill;
+  overflow: hidden;
+
+  &__btn {
+    @include flex-center;
+    width: 40px; height: 40px;
+    font-size: $fs-lg;
+    color: $primary;
+    transition: background $transition-fast;
+    &:hover { background: $surface-alt; }
+    &:disabled { opacity: 0.4; pointer-events: none; }
+  }
+
+  &__input {
+    width: 48px;
+    height: 40px;
+    text-align: center;
+    border: none;
+    border-inline: 1px solid $border-color;
+    font-weight: $fw-semibold;
+    background: $surface;
+    -moz-appearance: textfield;
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  }
+}

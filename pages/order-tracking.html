@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Order — Suchitt Collections</title>
+  <meta name="description" content="Track the status of your order in real time." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body data-page="">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div id="site-header"></div>
+  <script src="../assets/js/partials.js"></script>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb"><span class="breadcrumb__item"><a href="home.html">Home</a></span><span class="breadcrumb__item is-active">Track Order</span></nav>
+      <h1 class="mb-2">Track Your Order</h1>
+      <p class="text-muted mb-5">Order <strong>#SUC20263921</strong> · Placed on 08 Jun 2026</p>
+
+      <div class="cart">
+        <!-- Timeline -->
+        <div class="account-panel">
+          <h3 class="mb-5">Order Status</h3>
+          <div class="timeline">
+            <div class="timeline__step is-done"><span class="timeline__dot"><i class="bi bi-check-lg"></i></span>
+              <div class="timeline__title">Order Placed</div><div class="timeline__time">08 Jun 2026, 10:24 AM</div></div>
+            <div class="timeline__step is-done"><span class="timeline__dot"><i class="bi bi-check-lg"></i></span>
+              <div class="timeline__title">Processing</div><div class="timeline__time">08 Jun 2026, 02:10 PM</div></div>
+            <div class="timeline__step is-done"><span class="timeline__dot"><i class="bi bi-check-lg"></i></span>
+              <div class="timeline__title">Packed</div><div class="timeline__time">09 Jun 2026, 11:00 AM</div></div>
+            <div class="timeline__step is-current"><span class="timeline__dot"><i class="bi bi-truck"></i></span>
+              <div class="timeline__title">Shipped</div><div class="timeline__time">10 Jun 2026, 09:45 AM · In transit</div></div>
+            <div class="timeline__step"><span class="timeline__dot"><i class="bi bi-box-seam"></i></span>
+              <div class="timeline__title">Out for Delivery</div><div class="timeline__time">Expected 12 Jun 2026</div></div>
+            <div class="timeline__step"><span class="timeline__dot"><i class="bi bi-house-check"></i></span>
+              <div class="timeline__title">Delivered</div><div class="timeline__time">Expected by 13 Jun 2026</div></div>
+          </div>
+        </div>
+
+        <!-- Order info -->
+        <aside class="summary" style="position:static">
+          <h3 class="summary__title">Shipment Details</h3>
+          <div class="summary__row"><span>Courier</span><span>Suchitt Express</span></div>
+          <div class="summary__row"><span>Tracking ID</span><span>SE99213921</span></div>
+          <div class="summary__row"><span>Items</span><span>2</span></div>
+          <div class="summary__total"><span>Total Paid</span><span>₹6,398</span></div>
+          <a href="my-orders.html" class="btn btn--outline btn--block mt-4">View Order Details</a>
+          <a href="return-request.html" class="btn btn--ghost btn--block mt-3">Request Return</a>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/wishlist.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

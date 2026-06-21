@@ -1,0 +1,110 @@
+// =============================================================
+//  PAGES / CATEGORY (listing + search results)
+// =============================================================
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.category-banner {
+  position: relative;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  min-height: 180px;
+  @include flex(column, center, center);
+  text-align: center;
+  color: #fff;
+  padding: $space-6;
+  isolation: isolate;
+
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+  &::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba($maroon, 0.45); }
+
+  h1 { color: #fff; }
+  p { color: rgba(#fff, 0.9); max-width: 50ch; }
+}
+
+// Layout: sidebar + products
+.category-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+  @include respond-to('laptop') { grid-template-columns: 260px 1fr; }
+}
+
+// Toolbar (count + sort + view toggle + mobile filter btn)
+.shop-toolbar {
+  @include flex(row, space-between, center, wrap, $space-3);
+  margin-bottom: $space-5;
+  padding: $space-3 $space-4;
+  background: $surface;
+  border: 1px solid $border-color;
+  border-radius: $radius;
+
+  &__count { font-size: $fs-sm; color: $muted; strong { color: $primary; } }
+  &__right { display: flex; align-items: center; gap: $space-3; }
+  &__sort { display: flex; align-items: center; gap: $space-2; font-size: $fs-sm;
+    select { height: 40px; width: auto; } }
+}
+
+// Active filter chips
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  margin-bottom: $space-4;
+
+  &__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-1;
+    padding: $space-1 $space-3;
+    font-size: $fs-xs;
+    background: $surface-alt;
+    border-radius: $radius-pill;
+    color: $primary;
+    button { color: $muted; &:hover { color: $danger; } }
+  }
+}
+
+// Price range slider
+.price-range {
+  &__inputs { display: flex; align-items: center; gap: $space-2; margin-top: $space-3; }
+  &__field { flex: 1; }
+  &__sep { color: $muted; }
+}
+
+// Pagination
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: $space-2;
+  margin-top: $space-7;
+
+  &__item {
+    @include flex-center;
+    min-width: 42px; height: 42px;
+    padding-inline: $space-2;
+    border: 1px solid $border-color;
+    border-radius: $radius;
+    font-size: $fs-sm;
+    font-weight: $fw-medium;
+    color: $text-dark;
+    transition: all $transition-fast;
+    &:hover { border-color: $secondary; color: $secondary; }
+    &.is-active { @include gold-gradient; color: #fff; border-color: transparent; }
+    &.is-disabled { opacity: 0.4; pointer-events: none; }
+  }
+}
+
+// Mobile filter bar (sticky bottom)
+.mobile-filter-bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: $space-3;
+  padding: $space-3;
+  background: $surface;
+  border-top: 1px solid $border-color;
+  z-index: $z-sticky;
+  @include respond-to('laptop') { display: none; }
+}

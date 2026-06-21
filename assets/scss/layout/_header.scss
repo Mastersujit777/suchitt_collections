@@ -1,0 +1,169 @@
+// =============================================================
+//  LAYOUT / HEADER
+//  Announcement bar + main header (logo, search, actions).
+// =============================================================
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// -------------------------------------------------------------
+//  Announcement bar
+// -------------------------------------------------------------
+.announcement {
+  @include primary-gradient;
+  color: $text-light;
+  font-size: $fs-sm;
+  text-align: center;
+  overflow: hidden;
+
+  &__track {
+    @include flex-center;
+    gap: $space-5;
+    min-height: $announcement-h;
+    padding-inline: $space-4;
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    white-space: nowrap;
+
+    &:not(:first-child) { display: none; }
+    @include respond-to('tablet') {
+      &:not(:first-child) { display: inline-flex; }
+    }
+  }
+
+  &__link {
+    color: $accent;
+    font-weight: $fw-medium;
+    text-decoration: underline;
+  }
+}
+
+// -------------------------------------------------------------
+//  Main header
+// -------------------------------------------------------------
+.header {
+  position: sticky;
+  top: 0;
+  z-index: $z-sticky;
+  background: $surface;
+  border-bottom: 1px solid $border-color;
+  transition: box-shadow $transition;
+
+  &.is-scrolled { box-shadow: $shadow; }
+
+  &__inner {
+    @include container;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: $space-4;
+    min-height: $header-height;
+  }
+
+  // Logo
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    font-family: $font-heading;
+    font-size: $fs-xl;
+    font-weight: $fw-bold;
+    color: $primary;
+    white-space: nowrap;
+
+    span { color: $secondary; }
+  }
+
+  // Search (hidden on small screens, replaced by icon)
+  &__search {
+    display: none;
+    @include respond-to('laptop') { display: block; }
+  }
+
+  // Action icons (search, account, wishlist, cart, menu)
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    @include respond-to('tablet') { gap: $space-3; }
+  }
+
+  &__action {
+    position: relative;
+    @include flex-center;
+    width: 44px;
+    height: 44px;
+    border-radius: $radius-circle;
+    color: $primary;
+    font-size: $fs-lg;
+    transition: background $transition-fast, color $transition-fast;
+    @include focus-ring;
+
+    &:hover { background: $surface-alt; color: $secondary; }
+
+    // Counter badge on wishlist / cart
+    &__count {
+      position: absolute;
+      top: 4px;
+      right: 2px;
+      min-width: 18px;
+      height: 18px;
+      padding-inline: 4px;
+      @include flex-center;
+      font-size: 11px;
+      font-weight: $fw-bold;
+      color: #fff;
+      background: $secondary;
+      border-radius: $radius-pill;
+      line-height: 1;
+    }
+  }
+
+  // Hamburger only on small / medium
+  &__toggle {
+    @include respond-to('laptop') { display: none; }
+  }
+}
+
+// -------------------------------------------------------------
+//  Inline search field
+// -------------------------------------------------------------
+.search-field {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+
+  input {
+    width: 100%;
+    height: 46px;
+    padding: 0 $space-7 0 $space-5;
+    border: 1px solid $border-color;
+    border-radius: $radius-pill;
+    background: $surface-alt;
+    font-size: $fs-sm;
+    transition: border-color $transition-fast, background $transition-fast;
+
+    &:focus {
+      outline: none;
+      border-color: $secondary;
+      background: $surface;
+    }
+  }
+
+  &__btn {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    @include flex-center;
+    width: 36px;
+    height: 36px;
+    border-radius: $radius-circle;
+    color: #fff;
+    @include gold-gradient;
+  }
+}

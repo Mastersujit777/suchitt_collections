@@ -1,0 +1,154 @@
+// =============================================================
+//  COMPONENTS / CARDS
+//  Category cards, banners, info cards, blog cards, review cards.
+// =============================================================
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// -------------------------------------------------------------
+//  Category card
+// -------------------------------------------------------------
+.category-card {
+  position: relative;
+  display: block;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  @include hover-lift;
+
+  &__img { @include aspect(4 / 5); transition: transform $transition-slow; }
+  &:hover &__img { transform: scale(1.06); }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    @include flex(column, flex-end, center);
+    padding: $space-4;
+    text-align: center;
+    background: linear-gradient(to top, rgba($maroon, 0.75) 0%, rgba($maroon, 0) 60%);
+  }
+
+  &__title {
+    font-family: $font-heading;
+    color: #fff;
+    font-size: $fs-lg;
+  }
+  &__count { color: rgba(#fff, 0.85); font-size: $fs-xs; }
+
+  // Round variant (shop-by-category strip)
+  &--round {
+    text-align: center;
+    .category-card__img { aspect-ratio: 1; border-radius: $radius-circle; border: 3px solid $gold-light; padding: 3px; background: $surface; }
+    .category-card__title { color: $primary; font-size: $fs-sm; margin-top: $space-2; }
+  }
+}
+
+// -------------------------------------------------------------
+//  Promo / banner card
+// -------------------------------------------------------------
+.banner {
+  position: relative;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  min-height: 220px;
+  @include flex(column, center, flex-start);
+  padding: $space-6;
+  color: #fff;
+  isolation: isolate;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    object-fit: cover;
+    width: 100%; height: 100%;
+  }
+  &::after {
+    content: '';
+    position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(90deg, rgba($maroon, 0.7), rgba($primary, 0.25));
+  }
+
+  &__eyebrow { color: $accent; font-weight: $fw-semibold; letter-spacing: 1px; text-transform: uppercase; font-size: $fs-xs; }
+  &__title { font-family: $font-heading; font-size: fluid($fs-xl, $fs-3xl); color: #fff; margin-block: $space-2; max-width: 18ch; }
+  &__text { color: rgba(#fff, 0.85); margin-bottom: $space-4; max-width: 32ch; }
+}
+
+// -------------------------------------------------------------
+//  Feature / info card
+// -------------------------------------------------------------
+.info-card {
+  @include card-surface;
+  padding: $space-5;
+  text-align: center;
+
+  &__icon {
+    @include flex-center;
+    width: 64px; height: 64px;
+    margin: 0 auto $space-3;
+    border-radius: $radius-circle;
+    background: $surface-alt;
+    color: $secondary;
+    font-size: $fs-2xl;
+  }
+  &__title { font-size: $fs-md; margin-bottom: $space-2; }
+  &__text { font-size: $fs-sm; color: $muted; }
+}
+
+// -------------------------------------------------------------
+//  Blog card
+// -------------------------------------------------------------
+.blog-card {
+  @include card-surface;
+  overflow: hidden;
+  @include hover-lift;
+
+  &__img { @include aspect(16 / 10); }
+  &__body { padding: $space-5; }
+  &__meta { display: flex; gap: $space-3; font-size: $fs-xs; color: $muted; margin-bottom: $space-2; }
+  &__title { font-size: $fs-md; margin-bottom: $space-2; @include line-clamp(2); }
+  &__excerpt { font-size: $fs-sm; color: $muted; @include line-clamp(3); margin-bottom: $space-3; }
+  &__link { color: $secondary; font-weight: $fw-semibold; font-size: $fs-sm; }
+}
+
+// -------------------------------------------------------------
+//  Review / testimonial card
+// -------------------------------------------------------------
+.review-card {
+  @include card-surface;
+  padding: $space-5;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+
+  &__stars { color: $secondary; }
+  &__text { font-size: $fs-sm; color: $text-dark; font-style: italic; flex: 1; }
+  &__author { display: flex; align-items: center; gap: $space-3; }
+  &__avatar { width: 44px; height: 44px; border-radius: $radius-circle; object-fit: cover; }
+  &__name { font-weight: $fw-semibold; color: $primary; font-size: $fs-sm; }
+  &__role { font-size: $fs-xs; color: $muted; }
+}
+
+// -------------------------------------------------------------
+//  Instagram tile
+// -------------------------------------------------------------
+.insta-tile {
+  position: relative;
+  display: block;
+  border-radius: $radius;
+  overflow: hidden;
+  @include aspect(1);
+
+  img { @include aspect(1); transition: transform $transition; }
+  &::after {
+    content: "\f437"; // bootstrap instagram glyph
+    font-family: "bootstrap-icons";
+    position: absolute; inset: 0;
+    @include flex-center;
+    color: #fff; font-size: $fs-xl;
+    background: rgba($primary, 0.5);
+    opacity: 0; transition: opacity $transition;
+  }
+  &:hover img { transform: scale(1.08); }
+  &:hover::after { opacity: 1; }
+}

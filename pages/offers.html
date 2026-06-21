@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offers &amp; Deals — Suchitt Collections</title>
+  <meta name="description" content="Grab the best deals on premium ethnic wear. Limited-time offers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body data-page="">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div id="site-header"></div>
+  <script src="../assets/js/partials.js"></script>
+
+  <main id="main">
+    <div class="page-hero">
+      <div class="container"><span class="eyebrow" style="color:#f2c662">Limited Time</span><h1>Offers &amp; Deals</h1><p>Save big on premium ethnic wear — handpicked deals refreshed daily.</p></div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <!-- Coupon strip -->
+        <div class="coupon-list mb-5" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+          <div class="coupon-card"><div><div class="coupon-card__code">FESTIVE15</div><div class="coupon-card__desc">15% off · Festive Sale</div></div><i class="bi bi-tag-fill text-gold"></i></div>
+          <div class="coupon-card"><div><div class="coupon-card__code">SUCHITT10</div><div class="coupon-card__desc">10% off · All orders</div></div><i class="bi bi-tag-fill text-gold"></i></div>
+          <div class="coupon-card"><div><div class="coupon-card__code">WELCOME200</div><div class="coupon-card__desc">₹200 off · New users</div></div><i class="bi bi-tag-fill text-gold"></i></div>
+        </div>
+
+        <!-- Flash sale banner -->
+        <div class="flash-sale mb-5">
+          <div class="flash-sale__head">
+            <div><h2 class="flash-sale__title"><i class="bi bi-lightning-charge-fill"></i> Flash Sale</h2>
+              <p style="color:rgba(255,255,255,.85);margin-top:.25rem">Up to 60% off · Ends in</p></div>
+            <div class="countdown" data-hours="6">
+              <div class="countdown__unit"><span data-h>06</span><span>Hrs</span></div>
+              <div class="countdown__unit"><span data-m>00</span><span>Min</span></div>
+              <div class="countdown__unit"><span data-s>00</span><span>Sec</span></div>
+            </div>
+          </div>
+          <div class="product-rail" data-sale-rail></div>
+        </div>
+
+        <div class="section-head"><span class="eyebrow">Best Prices</span><h2 class="section-title">All Deals</h2><span class="section-head__divider"></span></div>
+        <div class="product-grid" data-deals></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/filters.js"></script>
+  <script src="../assets/js/wishlist.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (!window.SUCHITT_DATA || !window.renderProductCard) return;
+      var deals = SUCHITT_DATA.PRODUCTS.slice().sort(function (a, b) { return (a.price / a.mrp) - (b.price / b.mrp); });
+      document.querySelector('[data-sale-rail]').innerHTML = deals.slice(0, 6).map(renderProductCard).join('');
+      document.querySelector('[data-deals]').innerHTML = deals.map(renderProductCard).join('');
+      document.querySelectorAll('[data-wishlist-toggle]').forEach(function (b) { if (window.Wishlist) b.classList.toggle('is-active', Wishlist.has(b.getAttribute('data-wishlist-toggle'))); });
+    });
+  </script>
+</body>
+</html>

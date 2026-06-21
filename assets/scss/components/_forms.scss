@@ -1,0 +1,144 @@
+// =============================================================
+//  COMPONENTS / FORMS
+// =============================================================
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.form-group {
+  margin-bottom: $space-4;
+
+  &--inline { display: flex; gap: $space-3; align-items: flex-end; }
+}
+
+.form-label {
+  display: inline-block;
+  margin-bottom: $space-2;
+  font-size: $fs-sm;
+  font-weight: $fw-medium;
+  color: $text-dark;
+
+  .req { color: $danger; }
+}
+
+.form-control {
+  width: 100%;
+  height: 48px;
+  padding: 0 $space-4;
+  font-size: $fs-sm;
+  color: $text-dark;
+  background: $surface;
+  border: 1px solid $border-color;
+  border-radius: $radius;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &::placeholder { color: $muted; }
+  &:focus {
+    outline: none;
+    border-color: $secondary;
+    box-shadow: 0 0 0 3px rgba($secondary, 0.15);
+  }
+  &:disabled { background: $surface-alt; cursor: not-allowed; }
+
+  // Validation states
+  &.is-invalid { border-color: $danger; }
+  &.is-valid { border-color: $success; }
+}
+
+textarea.form-control { height: auto; min-height: 120px; padding: $space-3 $space-4; resize: vertical; }
+select.form-control { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23301540' d='M6 8 0 0h12z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right $space-4 center; padding-right: $space-6; }
+
+.form-hint { display: block; margin-top: $space-1; font-size: $fs-xs; color: $muted; }
+.form-error { display: none; margin-top: $space-1; font-size: $fs-xs; color: $danger; }
+.is-invalid ~ .form-error { display: block; }
+
+// Input with leading icon
+.input-icon {
+  position: relative;
+  i {
+    position: absolute;
+    left: $space-4; top: 50%;
+    transform: translateY(-50%);
+    color: $muted;
+    pointer-events: none;
+  }
+  .form-control { padding-left: $space-7; }
+}
+
+// Password toggle
+.input-password__toggle {
+  position: absolute;
+  right: $space-4; top: 50%;
+  transform: translateY(-50%);
+  color: $muted;
+  &:hover { color: $primary; }
+}
+
+// Custom checkbox & radio
+.check {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  cursor: pointer;
+  font-size: $fs-sm;
+  user-select: none;
+
+  input { position: absolute; opacity: 0; width: 0; height: 0; }
+
+  &__box {
+    @include flex-center;
+    width: 20px; height: 20px;
+    border: 1.5px solid $border-color;
+    border-radius: $radius-sm;
+    flex-shrink: 0;
+    transition: all $transition-fast;
+    i { font-size: 13px; color: #fff; opacity: 0; transform: scale(0.5); transition: all $transition-fast; }
+  }
+
+  input:checked ~ &__box {
+    @include gold-gradient; border-color: transparent;
+    i { opacity: 1; transform: scale(1); }
+  }
+  input:focus-visible ~ &__box { box-shadow: 0 0 0 3px rgba($secondary, 0.25); }
+
+  // Radio variant
+  &--radio &__box { border-radius: $radius-circle; }
+}
+
+// Toggle switch
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px; height: 26px;
+
+  input { opacity: 0; width: 0; height: 0; }
+  &__slider {
+    position: absolute; inset: 0;
+    background: $border-color;
+    border-radius: $radius-pill;
+    transition: background $transition;
+    &::before {
+      content: '';
+      position: absolute;
+      left: 3px; top: 3px;
+      width: 20px; height: 20px;
+      background: #fff;
+      border-radius: $radius-circle;
+      transition: transform $transition;
+    }
+  }
+  input:checked + &__slider { @include gold-gradient; }
+  input:checked + &__slider::before { transform: translateX(20px); }
+}
+
+// Newsletter inline form
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  max-width: 480px;
+
+  @include respond-to('mobile') {
+    flex-direction: row;
+    .form-control { border-radius: $radius-pill; }
+  }
+}

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suchitt Collections — Premium Indian Ethnic Fashion for Women</title>
+  <meta name="description" content="Shop premium sarees, kurtis, lehengas & suits at Suchitt Collections. Elegant Indian ethnic fashion for women. Free shipping over ₹1499." />
+  <meta name="theme-color" content="#301540" />
+
+  <!-- Open Graph / SEO -->
+  <meta property="og:title" content="Suchitt Collections — Premium Indian Ethnic Fashion" />
+  <meta property="og:description" content="Elegant, feminine & luxurious ethnic wear for the modern Indian woman." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Project styles -->
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ============ 1. ANNOUNCEMENT BAR ============ -->
+  <div class="announcement">
+    <div class="announcement__track">
+      <span class="announcement__item"><i class="bi bi-truck"></i> Free shipping on orders above ₹1499</span>
+      <span class="announcement__item"><i class="bi bi-gift"></i> Use code <strong>FESTIVE15</strong> for 15% off</span>
+      <span class="announcement__item"><i class="bi bi-arrow-repeat"></i> Easy 7-day returns</span>
+    </div>
+  </div>
+
+  <!-- ============ 2. HEADER ============ -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <div class="header__left d-flex gap-2" style="align-items:center">
+        <button class="header__action header__toggle" data-open="mobile-nav" aria-label="Open menu"><i class="bi bi-list"></i></button>
+        <a href="home.html" class="header__logo" aria-label="Suchitt Collections home">Suchitt<span>.</span></a>
+      </div>
+
+      <div class="header__search">
+        <form class="search-field" role="search" action="search-results.html">
+          <input type="search" name="q" placeholder="Search for sarees, kurtis, lehengas…" aria-label="Search products" />
+          <button class="search-field__btn" type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
+        </form>
+      </div>
+
+      <div class="header__actions">
+        <button class="header__action d-lg-none" data-open="search" aria-label="Search"><i class="bi bi-search"></i></button>
+        <a href="login.html" class="header__action" aria-label="My account"><i class="bi bi-person"></i></a>
+        <a href="wishlist.html" class="header__action" aria-label="Wishlist">
+          <i class="bi bi-heart"></i>
+          <span class="header__action__count" data-wishlist-count style="display:none">0</span>
+        </a>
+        <a href="cart.html" class="header__action" aria-label="Cart">
+          <i class="bi bi-bag"></i>
+          <span class="header__action__count" data-cart-count style="display:none">0</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Desktop navigation with mega menu -->
+    <nav class="nav" aria-label="Primary">
+      <ul class="nav__inner">
+        <li class="nav__item"><a class="nav__link is-active" href="home.html">Home</a></li>
+        <li class="nav__item">
+          <a class="nav__link" href="category.html?category=sarees">Sarees <i class="bi bi-chevron-down"></i></a>
+          <div class="nav__mega">
+            <div><h4 class="nav__col-title">By Fabric</h4>
+              <a class="nav__sublink" href="category.html?category=sarees">Banarasi Silk</a>
+              <a class="nav__sublink" href="category.html?category=sarees">Kanjivaram</a>
+              <a class="nav__sublink" href="category.html?category=sarees">Georgette</a>
+              <a class="nav__sublink" href="category.html?category=sarees">Cotton</a></div>
+            <div><h4 class="nav__col-title">By Occasion</h4>
+              <a class="nav__sublink" href="category.html?category=sarees">Wedding</a>
+              <a class="nav__sublink" href="category.html?category=sarees">Festive</a>
+              <a class="nav__sublink" href="category.html?category=sarees">Party</a>
+              <a class="nav__sublink" href="category.html?category=sarees">Daily Wear</a></div>
+            <div><h4 class="nav__col-title">Trending</h4>
+              <a class="nav__sublink" href="category.html?category=sarees">Patola Print</a>
+              <a class="nav__sublink" href="category.html?category=sarees">Zari Border</a>
+              <a class="nav__sublink" href="offers.html">Under ₹2999</a></div>
+          </div>
+        </li>
+        <li class="nav__item"><a class="nav__link" href="category.html?category=kurtis">Kurtis</a></li>
+        <li class="nav__item"><a class="nav__link" href="category.html?category=lehengas">Lehengas</a></li>
+        <li class="nav__item"><a class="nav__link" href="category.html?category=suits">Suits</a></li>
+        <li class="nav__item"><a class="nav__link" href="category.html?category=gowns">Gowns</a></li>
+        <li class="nav__item"><a class="nav__link" href="blog-list.html">Blog</a></li>
+        <li class="nav__item"><a class="nav__link nav__link--sale" href="offers.html">Offers</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Mobile off-canvas nav -->
+  <aside class="mobile-nav" aria-label="Mobile menu">
+    <div class="mobile-nav__header">
+      <a href="home.html" class="header__logo">Suchitt<span>.</span></a>
+      <button class="mobile-nav__close" data-close aria-label="Close menu"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <nav class="mobile-nav__body">
+      <a class="mobile-nav__link" href="home.html">Home</a>
+      <a class="mobile-nav__link" data-submenu href="#">Sarees <i class="bi bi-chevron-right"></i></a>
+      <div class="mobile-nav__submenu">
+        <a href="category.html?category=sarees">Banarasi Silk</a>
+        <a href="category.html?category=sarees">Kanjivaram</a>
+        <a href="category.html?category=sarees">Georgette</a>
+      </div>
+      <a class="mobile-nav__link" href="category.html?category=kurtis">Kurtis</a>
+      <a class="mobile-nav__link" href="category.html?category=lehengas">Lehengas</a>
+      <a class="mobile-nav__link" href="category.html?category=suits">Suits</a>
+      <a class="mobile-nav__link" href="category.html?category=gowns">Gowns</a>
+      <a class="mobile-nav__link" href="blog-list.html">Blog</a>
+      <a class="mobile-nav__link" href="offers.html">Offers</a>
+    </nav>
+    <div class="mobile-nav__footer">
+      <a href="login.html" class="btn btn--outline btn--block"><i class="bi bi-person"></i> Login</a>
+      <a href="wishlist.html" class="btn btn--gold btn--block"><i class="bi bi-heart"></i> Wishlist</a>
+    </div>
+  </aside>
+
+  <!-- Search popup -->
+  <div class="search-popup" aria-label="Search">
+    <div class="search-popup__panel">
+      <div class="search-popup__inner">
+        <form class="search-field" action="search-results.html">
+          <input type="search" name="q" placeholder="What are you looking for?" aria-label="Search" />
+          <button class="search-field__btn" type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
+        </form>
+        <div class="search-popup__suggestions">
+          <a href="search-results.html?q=saree">Banarasi Saree</a>
+          <a href="search-results.html?q=kurti">Cotton Kurti</a>
+          <a href="search-results.html?q=lehenga">Bridal Lehenga</a>
+          <a href="search-results.html?q=anarkali">Anarkali Set</a>
+        </div>
+      </div>
+    </div>
+    <button class="search-popup__close" data-close="search" aria-label="Close search"><i class="bi bi-x-lg"></i></button>
+  </div>
+
+  <div class="overlay" aria-hidden="true"></div>
+
+  <main id="main">
+    <!-- ============ 3. HERO SLIDER ============ -->
+    <section class="hero" aria-label="Featured collections">
+      <div class="hero__slides">
+        <div class="hero__slide is-active">
+          <img class="hero__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='620'%3E%3Crect width='1600' height='620' fill='%233e1a27'/%3E%3C/svg%3E" alt="Festive collection" />
+          <div class="hero__content">
+            <span class="hero__eyebrow">Festive Edit 2026</span>
+            <h1 class="hero__title">Drape Yourself in Timeless Elegance</h1>
+            <p class="hero__text">Handcrafted sarees & lehengas that celebrate the modern Indian woman.</p>
+            <div class="d-flex gap-3" style="flex-wrap:wrap">
+              <a href="category.html?category=sarees" class="btn btn--gold btn--lg">Shop Sarees</a>
+              <a href="offers.html" class="btn btn--light btn--lg">View Offers</a>
+            </div>
+          </div>
+        </div>
+        <div class="hero__slide">
+          <img class="hero__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='620'%3E%3Crect width='1600' height='620' fill='%23301540'/%3E%3C/svg%3E" alt="Bridal collection" />
+          <div class="hero__content">
+            <span class="hero__eyebrow">Bridal Couture</span>
+            <h1 class="hero__title">For the Bride Who Dreams in Gold</h1>
+            <p class="hero__text">Exquisite velvet & zari lehengas crafted for your big day.</p>
+            <a href="category.html?category=lehengas" class="btn btn--gold btn--lg">Explore Bridal</a>
+          </div>
+        </div>
+        <div class="hero__slide">
+          <img class="hero__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='620'%3E%3Crect width='1600' height='620' fill='%23683d2c'/%3E%3C/svg%3E" alt="Everyday ethnic" />
+          <div class="hero__content">
+            <span class="hero__eyebrow">Everyday Ethnic</span>
+            <h1 class="hero__title">Effortless Style, Every Single Day</h1>
+            <p class="hero__text">Breathable cotton kurtis & co-ords from ₹899.</p>
+            <a href="category.html?category=kurtis" class="btn btn--gold btn--lg">Shop Kurtis</a>
+          </div>
+        </div>
+      </div>
+      <button class="hero__arrow hero__arrow--prev" aria-label="Previous slide"><i class="bi bi-chevron-left"></i></button>
+      <button class="hero__arrow hero__arrow--next" aria-label="Next slide"><i class="bi bi-chevron-right"></i></button>
+      <div class="hero__dots">
+        <button class="hero__dot is-active" aria-label="Slide 1"></button>
+        <button class="hero__dot" aria-label="Slide 2"></button>
+        <button class="hero__dot" aria-label="Slide 3"></button>
+      </div>
+    </section>
+
+    <!-- ============ 4. SHOP BY CATEGORY ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Curated For You</span>
+          <h2 class="section-title">Shop By Category</h2>
+          <span class="section-head__divider"></span>
+        </div>
+        <div class="category-strip" data-categories></div>
+      </div>
+    </section>
+
+    <!-- ============ 5. NEW ARRIVALS ============ -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-bar">
+          <div><span class="eyebrow">Fresh In</span><h2 class="section-title section-title--left">New Arrivals</h2></div>
+          <a href="category.html" class="section-bar__view">View All <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="product-grid" data-products="newest" data-limit="4"></div>
+      </div>
+    </section>
+
+    <!-- ============ 6. BEST SELLERS ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-bar">
+          <div><span class="eyebrow">Loved Most</span><h2 class="section-title section-title--left">Best Sellers</h2></div>
+          <a href="category.html" class="section-bar__view">View All <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="product-grid" data-products="bestseller" data-limit="4"></div>
+      </div>
+    </section>
+
+    <!-- ============ 7. TRENDING PRODUCTS ============ -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-bar">
+          <div><span class="eyebrow">Hot Right Now</span><h2 class="section-title section-title--left">Trending Now</h2></div>
+          <a href="category.html" class="section-bar__view">View All <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="product-rail" data-products="trending" data-limit="6"></div>
+      </div>
+    </section>
+
+    <!-- ============ 8 & 9. FESTIVE + SAREE SPLIT BANNERS ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="collection-split">
+          <div class="banner" style="background:linear-gradient(135deg,#3e1a27,#683d2c)">
+            <span class="banner__eyebrow">Festive Collection</span>
+            <h3 class="banner__title">Celebrate in Regal Splendour</h3>
+            <p class="banner__text">Rich silks & intricate embroidery for the festive season.</p>
+            <a href="category.html?category=lehengas" class="btn btn--light">Shop Festive</a>
+          </div>
+          <div class="banner" style="background:linear-gradient(135deg,#301540,#27408b)">
+            <span class="banner__eyebrow">Saree Collection</span>
+            <h3 class="banner__title">The Art of the Drape</h3>
+            <p class="banner__text">From Banarasi to Kanjivaram — heirloom weaves await.</p>
+            <a href="category.html?category=sarees" class="btn btn--light">Shop Sarees</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 10. KURTI COLLECTION ============ -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-bar">
+          <div><span class="eyebrow">Everyday Essentials</span><h2 class="section-title section-title--left">Kurti Collection</h2></div>
+          <a href="category.html?category=kurtis" class="section-bar__view">View All <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="product-rail" data-products="kurtis" data-limit="6"></div>
+      </div>
+    </section>
+
+    <!-- ============ 11. FLASH SALE ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="flash-sale">
+          <div class="flash-sale__head">
+            <div>
+              <h2 class="flash-sale__title"><i class="bi bi-lightning-charge-fill"></i> Flash Sale</h2>
+              <p style="color:rgba(255,255,255,.85);margin-top:.25rem">Up to 60% off — ends soon!</p>
+            </div>
+            <div class="countdown" data-hours="8" aria-label="Time remaining">
+              <div class="countdown__unit"><span data-h>08</span><span>Hrs</span></div>
+              <div class="countdown__unit"><span data-m>00</span><span>Min</span></div>
+              <div class="countdown__unit"><span data-s>00</span><span>Sec</span></div>
+            </div>
+          </div>
+          <div class="product-rail" data-products="sale" data-limit="6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 12. INSTAGRAM FEED ============ -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">@suchitt.collections</span>
+          <h2 class="section-title">Styled By You</h2>
+          <p class="section-head__subtitle">Tag us to be featured on our feed</p>
+        </div>
+        <div class="insta-grid" data-instagram></div>
+      </div>
+    </section>
+
+    <!-- ============ 13. CUSTOMER REVIEWS ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Happy Customers</span>
+          <h2 class="section-title">What Women Are Saying</h2>
+          <span class="section-head__divider"></span>
+        </div>
+        <div class="product-grid" data-testimonials style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"></div>
+      </div>
+    </section>
+
+    <!-- ============ 14. NEWSLETTER ============ -->
+    <section class="section">
+      <div class="container container--narrow">
+        <div class="newsletter">
+          <h2>Join the Suchitt Circle</h2>
+          <p>Be first to know about new drops, exclusive offers & styling tips. Get ₹200 off your first order.</p>
+          <form class="newsletter-form" data-validate data-demo="Thank you for subscribing! Check your inbox for ₹200 off.">
+            <input type="email" class="form-control" placeholder="Enter your email address" required aria-label="Email" />
+            <button type="submit" class="btn btn--dark btn--lg">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 15. FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__trust">
+      <div class="footer__trust-item"><i class="bi bi-truck"></i><strong>Free Shipping</strong><span>On orders over ₹1499</span></div>
+      <div class="footer__trust-item"><i class="bi bi-arrow-repeat"></i><strong>Easy Returns</strong><span>7-day return policy</span></div>
+      <div class="footer__trust-item"><i class="bi bi-shield-check"></i><strong>Secure Payments</strong><span>100% protected</span></div>
+      <div class="footer__trust-item"><i class="bi bi-headset"></i><strong>24×7 Support</strong><span>Always here to help</span></div>
+    </div>
+    <div class="footer__main">
+      <div class="footer__brand">
+        <a href="home.html" class="header__logo">Suchitt<span>.</span></a>
+        <p>Premium Indian ethnic fashion for the woman who wears her heritage with pride. Crafted with love, delivered with care.</p>
+        <div class="footer__social">
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+          <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer__col-title">Shop</h4>
+        <ul class="footer__links">
+          <li><a href="category.html?category=sarees">Sarees</a></li>
+          <li><a href="category.html?category=kurtis">Kurtis</a></li>
+          <li><a href="category.html?category=lehengas">Lehengas</a></li>
+          <li><a href="category.html?category=suits">Suits</a></li>
+          <li><a href="offers.html">Offers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__col-title">Help</h4>
+        <ul class="footer__links">
+          <li><a href="contact-us.html">Contact Us</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="order-tracking.html">Track Order</a></li>
+          <li><a href="return-request.html">Returns</a></li>
+          <li><a href="my-orders.html">My Orders</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__col-title">Company</h4>
+        <ul class="footer__links">
+          <li><a href="about-us.html">About Us</a></li>
+          <li><a href="blog-list.html">Blog</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__bottom-inner">
+        <p>&copy; 2026 Suchitt Collections. All rights reserved.</p>
+        <div class="footer__payments">
+          <span>VISA</span><span>UPI</span><span>Mastercard</span><span>Paytm</span><span>COD</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- Scripts -->
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/filters.js"></script>
+  <script src="../assets/js/wishlist.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/home.js"></script>
+</body>
+</html>

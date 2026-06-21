@@ -1,0 +1,155 @@
+// =============================================================
+//  PAGES / CHECKOUT (multi-step) + ORDER SUCCESS / TRACKING
+// =============================================================
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.checkout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-6;
+  @include respond-to('laptop') { grid-template-columns: 1fr 360px; align-items: start; }
+}
+
+// -------------------------------------------------------------
+//  Step progress indicator
+// -------------------------------------------------------------
+.steps {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: $space-7;
+  counter-reset: step;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 18px; left: 0; right: 0;
+    height: 2px;
+    background: $border-color;
+    z-index: 0;
+  }
+  &__progress {
+    position: absolute;
+    top: 18px; left: 0;
+    height: 2px;
+    @include gold-gradient;
+    z-index: 1;
+    transition: width $transition-slow;
+  }
+
+  &__item {
+    position: relative;
+    z-index: 2;
+    @include flex(column, flex-start, center);
+    gap: $space-2;
+    flex: 1;
+    text-align: center;
+  }
+  &__dot {
+    @include flex-center;
+    width: 38px; height: 38px;
+    border-radius: $radius-circle;
+    background: $surface;
+    border: 2px solid $border-color;
+    color: $muted;
+    font-weight: $fw-bold;
+    transition: all $transition;
+  }
+  &__label { font-size: $fs-xs; color: $muted; font-weight: $fw-medium;
+    @include respond-below('mobile') { display: none; } }
+
+  &__item.is-active &__dot { border-color: $secondary; color: $secondary; }
+  &__item.is-done &__dot { @include gold-gradient; border-color: transparent; color: #fff; }
+  &__item.is-active &__label,
+  &__item.is-done &__label { color: $primary; }
+}
+
+// Each step panel
+.step-panel { display: none; &.is-active { display: block; animation: fade-in $transition; } }
+.step-panel__title { font-size: $fs-lg; margin-bottom: $space-4; }
+.step-actions { @include flex(row, space-between, center); margin-top: $space-6; gap: $space-3; }
+
+// Address / shipping / payment selectable cards
+.option-card {
+  display: flex;
+  gap: $space-3;
+  padding: $space-4;
+  border: 1.5px solid $border-color;
+  border-radius: $radius;
+  cursor: pointer;
+  transition: border-color $transition-fast, background $transition-fast;
+  margin-bottom: $space-3;
+
+  &:hover { border-color: $gold-light; }
+  &.is-selected { border-color: $secondary; background: rgba($accent, 0.06); }
+
+  &__radio { flex-shrink: 0; }
+  &__body { flex: 1; }
+  &__title { font-weight: $fw-semibold; color: $primary; }
+  &__text { font-size: $fs-sm; color: $muted; }
+  &__price { font-weight: $fw-bold; color: $primary; }
+}
+
+// Review list rows
+.review-line { @include flex(row, space-between, center); padding-block: $space-2; font-size: $fs-sm; }
+
+// -------------------------------------------------------------
+//  Order success
+// -------------------------------------------------------------
+.order-success {
+  text-align: center;
+  max-width: 560px;
+  margin-inline: auto;
+  padding-block: $space-7;
+
+  &__icon {
+    @include flex-center;
+    width: 90px; height: 90px;
+    margin: 0 auto $space-4;
+    border-radius: $radius-circle;
+    background: rgba($success, 0.12);
+    color: $success;
+    font-size: 3rem;
+    animation: pop $transition-slow;
+  }
+  &__id { font-weight: $fw-bold; color: $primary; }
+}
+@keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+
+// -------------------------------------------------------------
+//  Order tracking timeline
+// -------------------------------------------------------------
+.timeline {
+  position: relative;
+  padding-left: $space-6;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 13px; top: 6px; bottom: 6px;
+    width: 2px;
+    background: $border-color;
+  }
+
+  &__step { position: relative; padding-bottom: $space-6; &:last-child { padding-bottom: 0; } }
+
+  &__dot {
+    position: absolute;
+    left: -$space-6; top: 0;
+    @include flex-center;
+    width: 28px; height: 28px;
+    border-radius: $radius-circle;
+    background: $surface;
+    border: 2px solid $border-color;
+    color: $muted;
+    font-size: $fs-sm;
+  }
+
+  &__step.is-done &__dot { @include gold-gradient; border-color: transparent; color: #fff; }
+  &__step.is-current &__dot { border-color: $secondary; color: $secondary; box-shadow: 0 0 0 4px rgba($secondary, 0.2); }
+
+  &__title { font-weight: $fw-semibold; color: $text-dark; }
+  &__step.is-done &__title { color: $primary; }
+  &__time { font-size: $fs-xs; color: $muted; }
+}

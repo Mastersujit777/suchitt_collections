@@ -1,0 +1,43 @@
+// =============================================================
+//  SUCHITT COLLECTIONS — MAIN STYLESHEET
+//  7-1 SCSS Architecture entry point.
+//
+//  Build:  sass assets/scss/main.scss assets/css/main.css --style=compressed
+//  Watch:  sass --watch assets/scss/main.scss assets/css/main.css
+//
+//  NOTE: A pre-compiled assets/css/main.css ships with this
+//  prototype so the HTML renders with no build step. Edit the
+//  SCSS partials below as the source of truth, then recompile.
+// =============================================================
+
+// 1. ABSTRACTS — tokens, functions, mixins (no CSS output)
+@use 'abstracts/variables';
+@use 'abstracts/functions';
+@use 'abstracts/mixins';
+
+// 2. BASE — reset, typography, utilities
+@use 'base/reset';
+@use 'base/typography';
+@use 'base/utilities';
+
+// 3. LAYOUT — structural regions
+@use 'layout/header';
+@use 'layout/navigation';
+@use 'layout/footer';
+@use 'layout/sidebar';
+
+// 4. COMPONENTS — reusable UI pieces
+@use 'components/buttons';
+@use 'components/forms';
+@use 'components/cards';
+@use 'components/product-card';
+@use 'components/breadcrumbs';
+@use 'components/modals';
+
+// 5. PAGES — page-specific styles
+@use 'pages/home';
+@use 'pages/category';
+@use 'pages/product';
+@use 'pages/cart';
+@use 'pages/checkout';
+@use 'pages/account';

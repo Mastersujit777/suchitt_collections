@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmed — Suchitt Collections</title>
+  <meta name="description" content="Thank you! Your order has been placed successfully." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body data-page="">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div id="site-header"></div>
+  <script src="../assets/js/partials.js"></script>
+
+  <main id="main">
+    <div class="container">
+      <div class="order-success">
+        <div class="order-success__icon"><i class="bi bi-check-lg"></i></div>
+        <h1>Thank You for Your Order!</h1>
+        <p class="lead">Your order has been placed successfully and is being processed.</p>
+        <p>Order ID: <span class="order-success__id" id="orderId">#SUC2026XXXX</span></p>
+        <p class="text-muted">A confirmation email has been sent to your registered address. Estimated delivery: 3–5 business days.</p>
+        <div class="d-flex gap-3 mt-5" style="justify-content:center;flex-wrap:wrap">
+          <a href="order-tracking.html" class="btn btn--gold btn--lg"><i class="bi bi-geo-alt"></i> Track Order</a>
+          <a href="category.html" class="btn btn--outline btn--lg">Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/wishlist.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    // Generate a pseudo order id (deterministic-ish from time)
+    document.getElementById('orderId').textContent = '#SUC2026' + String(1000 + (new Date().getSeconds() * 60 + new Date().getMinutes())).slice(-4);
+  </script>
+</body>
+</html>

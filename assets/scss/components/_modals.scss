@@ -1,0 +1,195 @@
+// =============================================================
+//  COMPONENTS / MODALS, TOASTS, DRAWERS, ACCORDION, TABS
+// =============================================================
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// -------------------------------------------------------------
+//  Modal
+// -------------------------------------------------------------
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal;
+  @include flex-center;
+  padding: $space-4;
+  background: rgba($maroon, 0.55);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity $transition, visibility $transition;
+
+  &.is-open { opacity: 1; visibility: visible; }
+
+  &__dialog {
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: $surface;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-lg;
+    transform: translateY(20px) scale(0.97);
+    transition: transform $transition;
+    @include custom-scrollbar;
+
+    &--lg { max-width: 720px; }
+    &--sm { max-width: 360px; }
+  }
+  &.is-open &__dialog { transform: translateY(0) scale(1); }
+
+  &__header {
+    @include flex(row, space-between, center);
+    padding: $space-4 $space-5;
+    border-bottom: 1px solid $border-color;
+    h3 { font-size: $fs-lg; }
+  }
+  &__close {
+    @include flex-center;
+    width: 40px; height: 40px;
+    border-radius: $radius-circle;
+    color: $muted;
+    font-size: $fs-xl;
+    &:hover { background: $surface-alt; color: $primary; }
+  }
+  &__body { padding: $space-5; }
+  &__footer {
+    @include flex(row, flex-end, center, wrap, $space-3);
+    padding: $space-4 $space-5;
+    border-top: 1px solid $border-color;
+  }
+}
+
+// -------------------------------------------------------------
+//  Toast notifications
+// -------------------------------------------------------------
+.toast-stack {
+  position: fixed;
+  top: $space-5; right: $space-5;
+  z-index: $z-toast;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  max-width: calc(100vw - #{$space-7});
+  width: 340px;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+  background: $surface;
+  border-radius: $radius;
+  box-shadow: $shadow-lg;
+  border-left: 4px solid $secondary;
+  transform: translateX(120%);
+  animation: toast-in $transition forwards;
+
+  &.is-hiding { animation: toast-out $transition forwards; }
+
+  &__icon { font-size: $fs-xl; }
+  &__body { flex: 1; font-size: $fs-sm; }
+  &__title { font-weight: $fw-semibold; color: $primary; }
+  &__msg { color: $muted; font-size: $fs-xs; }
+  &__close { color: $muted; &:hover { color: $primary; } }
+
+  &--success { border-left-color: $success; .toast__icon { color: $success; } }
+  &--error   { border-left-color: $danger;  .toast__icon { color: $danger; } }
+  &--info    { border-left-color: $info;    .toast__icon { color: $info; } }
+  &--warning { border-left-color: $warning; .toast__icon { color: $warning; } }
+}
+
+@keyframes toast-in  { to { transform: translateX(0); } }
+@keyframes toast-out { to { transform: translateX(120%); opacity: 0; } }
+
+// -------------------------------------------------------------
+//  Accordion (FAQ / mobile filters)
+// -------------------------------------------------------------
+.accordion {
+  &__item { border-bottom: 1px solid $border-color; }
+
+  &__header {
+    @include flex(row, space-between, center);
+    width: 100%;
+    padding: $space-4 0;
+    font-weight: $fw-medium;
+    color: $primary;
+    text-align: left;
+    cursor: pointer;
+    gap: $space-3;
+
+    i { transition: transform $transition; color: $secondary; flex-shrink: 0; }
+    &.is-active i { transform: rotate(180deg); }
+  }
+
+  &__body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height $transition-slow;
+    p { padding-bottom: $space-4; color: $muted; font-size: $fs-sm; }
+  }
+}
+
+// -------------------------------------------------------------
+//  Tabs
+// -------------------------------------------------------------
+.tabs {
+  &__nav {
+    display: flex;
+    gap: $space-5;
+    border-bottom: 1px solid $border-color;
+    overflow-x: auto;
+    @include custom-scrollbar;
+  }
+  &__tab {
+    position: relative;
+    padding: $space-3 0;
+    font-weight: $fw-medium;
+    color: $muted;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color $transition-fast;
+
+    &::after {
+      content: '';
+      position: absolute; left: 0; bottom: -1px;
+      width: 100%; height: 2px;
+      @include gold-gradient;
+      transform: scaleX(0);
+      transition: transform $transition;
+    }
+    &.is-active { color: $primary; &::after { transform: scaleX(1); } }
+  }
+  &__panel { display: none; padding-top: $space-5; }
+  &__panel.is-active { display: block; animation: fade-in $transition; }
+}
+
+@keyframes fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+// -------------------------------------------------------------
+//  Cart drawer (mini cart)
+// -------------------------------------------------------------
+.cart-drawer {
+  position: fixed;
+  top: 0; right: 0;
+  width: min(92vw, 420px);
+  height: 100dvh;
+  background: $surface;
+  box-shadow: $shadow-lg;
+  z-index: $z-drawer;
+  transform: translateX(100%);
+  transition: transform $transition-slow;
+  display: flex;
+  flex-direction: column;
+
+  &.is-open { transform: translateX(0); }
+
+  &__header {
+    @include flex(row, space-between, center);
+    padding: $space-4 $space-5;
+    border-bottom: 1px solid $border-color;
+  }
+  &__body { flex: 1; overflow-y: auto; padding: $space-4 $space-5; @include custom-scrollbar; }
+  &__footer { padding: $space-5; border-top: 1px solid $border-color; }
+}

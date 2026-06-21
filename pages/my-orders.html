@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders — Suchitt Collections</title>
+  <meta name="description" content="View and manage your order history." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body data-page="orders">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div id="site-header"></div>
+  <script src="../assets/js/partials.js"></script>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb"><span class="breadcrumb__item"><a href="home.html">Home</a></span><span class="breadcrumb__item"><a href="profile.html">My Account</a></span><span class="breadcrumb__item is-active">My Orders</span></nav>
+      <h1 class="mb-4">My Orders</h1>
+
+      <div class="account">
+        <div id="account-sidebar"></div>
+
+        <div>
+          <div class="tabs mb-4">
+            <div class="tabs__nav">
+              <button class="tabs__tab is-active" data-tab="all">All</button>
+              <button class="tabs__tab" data-tab="transit">In Transit</button>
+              <button class="tabs__tab" data-tab="delivered">Delivered</button>
+            </div>
+            <div class="tabs__panel is-active" data-panel="all" data-order-list></div>
+            <div class="tabs__panel" data-panel="transit"><p class="text-muted">Showing in-transit orders. Use the All tab for the full demo list.</p></div>
+            <div class="tabs__panel" data-panel="delivered"><p class="text-muted">Showing delivered orders. Use the All tab for the full demo list.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/wishlist.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var D = window.SUCHITT_DATA; if (!D) return;
+      var orders = [
+        { id: 'SUC20263921', date: '08 Jun 2026', status: 'shipped', label: 'Shipped', p: D.PRODUCTS[1], total: 6398 },
+        { id: 'SUC20263840', date: '21 May 2026', status: 'delivered', label: 'Delivered', p: D.PRODUCTS[4], total: 899 },
+        { id: 'SUC20263712', date: '02 May 2026', status: 'delivered', label: 'Delivered', p: D.PRODUCTS[7], total: 1299 },
+        { id: 'SUC20263560', date: '14 Apr 2026', status: 'processing', label: 'Processing', p: D.PRODUCTS[0], total: 2499 }
+      ];
+      var money = function (n) { return '₹' + n.toLocaleString('en-IN'); };
+      document.querySelector('[data-order-list]').innerHTML = orders.map(function (o) {
+        return '<div class="order-card">' +
+          '<div class="order-card__head"><span class="order-card__id">#' + o.id + '</span>' +
+          '<span class="text-muted">Placed ' + o.date + '</span>' +
+          '<span class="status status--' + o.status + '">' + o.label + '</span></div>' +
+          '<div class="order-card__body">' +
+            '<div class="order-card__product"><img src="' + o.p.img + '" alt="' + o.p.title + '">' +
+            '<div><div style="font-weight:600">' + o.p.title + '</div><div class="text-muted" style="font-size:.8rem">' + o.p.brand + '</div>' +
+            '<div style="font-weight:700;color:#301540">' + money(o.total) + '</div></div></div>' +
+            '<div class="d-flex gap-2" style="align-items:center;flex-wrap:wrap">' +
+              '<a href="order-tracking.html" class="btn btn--outline btn--sm">Track</a>' +
+              '<a href="product-details.html?id=' + o.p.id + '" class="btn btn--ghost btn--sm">Buy Again</a>' +
+              (o.status === 'delivered' ? '<a href="return-request.html" class="btn btn--ghost btn--sm">Return</a>' : '') +
+            '</div>' +
+          '</div></div>';
+      }).join('');
+    });
+  </script>
+</body>
+</html>

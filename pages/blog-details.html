@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog Article — Suchitt Collections</title>
+  <meta name="description" content="Read styling tips and ethnic-wear inspiration from Suchitt Collections." />
+  <!-- SEO: Article structured data -->
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "Article", "headline": "Saree Draping Styles",
+    "author": { "@type": "Organization", "name": "Suchitt Collections" }, "datePublished": "2026-06-02" }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body data-page="blog">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div id="site-header"></div>
+  <script src="../assets/js/partials.js"></script>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb"><span class="breadcrumb__item"><a href="home.html">Home</a></span><span class="breadcrumb__item"><a href="blog-list.html">Blog</a></span><span class="breadcrumb__item is-active" data-b-crumb>Article</span></nav>
+    </div>
+
+    <article class="section section--tight">
+      <div class="container">
+        <div class="blog-article">
+          <span class="eyebrow" data-b-cat>Styling</span>
+          <h1 data-b-title>10 Saree Draping Styles Every Woman Should Know</h1>
+          <div class="blog-article__meta">
+            <span><i class="bi bi-person"></i> <span data-b-author>Suchitt Studio</span></span>
+            <span><i class="bi bi-calendar3"></i> <span data-b-date>Jun 02, 2026</span></span>
+            <span><i class="bi bi-clock"></i> 5 min read</span>
+          </div>
+          <img class="blog-article__hero" data-b-img src="" alt="Article cover" />
+
+          <p>The saree is more than a garment — it's a canvas for self-expression. From timeless traditional drapes to bold contemporary styles, the way you drape your saree can completely transform your look. Here we explore the most elegant draping styles every woman should have in her repertoire.</p>
+
+          <h2>1. The Classic Nivi Drape</h2>
+          <p>Originating from Andhra Pradesh, the Nivi is the most popular and versatile drape. Pleats are tucked neatly at the waist with the pallu draped gracefully over the left shoulder — perfect for any occasion, from office to festive gatherings.</p>
+
+          <blockquote>"A saree is a poem in motion — every drape tells a story of grace and heritage."</blockquote>
+
+          <h2>2. The Bengali Drape</h2>
+          <p>Characterised by its pleat-less front and the pallu draped over both shoulders, the Bengali style exudes regal elegance. Traditionally paired with a set of bangles and a bold bindi, it's a showstopper at festive celebrations.</p>
+
+          <h2>3. The Lehenga-Style Drape</h2>
+          <p>A modern favourite for weddings, this drape mimics the silhouette of a lehenga while retaining the fluidity of a saree. It's flattering on every body type and lets you move with ease on the dance floor.</p>
+
+          <p>Whichever style you choose, the right fabric makes all the difference. Explore our <a href="category.html?category=sarees" style="color:#db9c36;font-weight:600">saree collection</a> to find the perfect drape for your next celebration.</p>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Keep Reading</span><h2 class="section-title">Related Articles</h2></div>
+        <div class="blog-grid" data-related-blogs></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/wishlist.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var D = window.SUCHITT_DATA; if (!D) return;
+      var id = new URLSearchParams(location.search).get('id') || '1';
+      var b = D.BLOGS.filter(function (x) { return String(x.id) === id; })[0] || D.BLOGS[0];
+      var set = function (s, v) { var e = document.querySelector(s); if (e) e.textContent = v; };
+      set('[data-b-title]', b.title); set('[data-b-crumb]', b.category); set('[data-b-cat]', b.category);
+      set('[data-b-author]', b.author); set('[data-b-date]', b.date);
+      document.querySelector('[data-b-img]').src = b.img;
+      document.title = b.title + ' — Suchitt Collections';
+      // related
+      document.querySelector('[data-related-blogs]').innerHTML = D.BLOGS.filter(function (x) { return x.id !== b.id; }).map(function (x) {
+        return '<article class="blog-card"><a href="blog-details.html?id=' + x.id + '"><img class="blog-card__img" src="' + x.img + '" alt="' + x.title + '"></a>' +
+          '<div class="blog-card__body"><div class="blog-card__meta"><span><i class="bi bi-tag"></i> ' + x.category + '</span></div>' +
+          '<h3 class="blog-card__title"><a href="blog-details.html?id=' + x.id + '">' + x.title + '</a></h3>' +
+          '<a class="blog-card__link" href="blog-details.html?id=' + x.id + '">Read More <i class="bi bi-arrow-right"></i></a></div></article>';
+      }).join('');
+    });
+  </script>
+</body>
+</html>

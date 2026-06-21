@@ -1,0 +1,156 @@
+// =============================================================
+//  LAYOUT / SIDEBAR
+//  Account sidebar + category filter sidebar / mobile drawer.
+// =============================================================
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// -------------------------------------------------------------
+//  Account sidebar navigation
+// -------------------------------------------------------------
+.account-sidebar {
+  @include card-surface;
+  padding: $space-5;
+  height: fit-content;
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    padding-bottom: $space-4;
+    margin-bottom: $space-4;
+    border-bottom: 1px solid $border-color;
+  }
+
+  &__avatar {
+    @include flex-center;
+    width: 52px; height: 52px;
+    border-radius: $radius-circle;
+    @include gold-gradient;
+    color: #fff;
+    font-weight: $fw-bold;
+    font-size: $fs-lg;
+  }
+
+  &__name { font-weight: $fw-semibold; color: $primary; }
+  &__email { font-size: $fs-xs; color: $muted; }
+
+  &__nav { display: flex; flex-direction: column; gap: $space-1; }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    padding: $space-3 $space-4;
+    border-radius: $radius;
+    color: $text-dark;
+    font-size: $fs-sm;
+    font-weight: $fw-medium;
+    transition: background $transition-fast, color $transition-fast;
+
+    i { font-size: $fs-lg; }
+
+    &:hover { background: $surface-alt; color: $primary; }
+    &.is-active {
+      @include gold-gradient;
+      color: #fff;
+    }
+  }
+}
+
+// -------------------------------------------------------------
+//  Filter sidebar (category page)
+// -------------------------------------------------------------
+.filter-sidebar {
+  &__header {
+    @include flex(row, space-between, center);
+    margin-bottom: $space-4;
+
+    h3 { font-size: $fs-lg; }
+  }
+
+  &__clear {
+    font-size: $fs-sm;
+    color: $secondary;
+    font-weight: $fw-medium;
+    &:hover { text-decoration: underline; }
+  }
+
+  // Each collapsible filter group
+  &__group {
+    padding-block: $space-4;
+    border-bottom: 1px solid $border-color;
+  }
+
+  &__group-title {
+    @include flex(row, space-between, center);
+    width: 100%;
+    font-weight: $fw-semibold;
+    color: $primary;
+    font-size: $fs-base;
+    margin-bottom: $space-3;
+    cursor: pointer;
+
+    i { transition: transform $transition; }
+    &.is-collapsed i { transform: rotate(-90deg); }
+  }
+
+  &__group-body {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    max-height: 240px;
+    overflow-y: auto;
+    @include custom-scrollbar;
+  }
+
+  // Mobile drawer behaviour
+  &.is-drawer {
+    position: fixed;
+    top: 0; left: 0;
+    width: min(88vw, 380px);
+    height: 100dvh;
+    background: $surface;
+    z-index: $z-drawer;
+    transform: translateX(-100%);
+    transition: transform $transition-slow;
+    padding: $space-5;
+    overflow-y: auto;
+    @include custom-scrollbar;
+
+    &.is-open { transform: translateX(0); }
+  }
+}
+
+// Colour swatch options
+.swatch-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+.swatch {
+  width: 30px; height: 30px;
+  border-radius: $radius-circle;
+  border: 2px solid transparent;
+  box-shadow: 0 0 0 1px $border-color;
+  cursor: pointer;
+  transition: transform $transition-fast;
+  &:hover { transform: scale(1.1); }
+  &.is-selected { border-color: $primary; box-shadow: 0 0 0 2px $secondary; }
+}
+
+// Size chips
+.size-list { display: flex; flex-wrap: wrap; gap: $space-2; }
+.size-chip {
+  min-width: 42px;
+  padding: $space-2 $space-3;
+  text-align: center;
+  border: 1px solid $border-color;
+  border-radius: $radius-sm;
+  font-size: $fs-sm;
+  cursor: pointer;
+  transition: all $transition-fast;
+  &:hover { border-color: $secondary; }
+  &.is-selected { background: $primary; color: #fff; border-color: $primary; }
+  &.is-disabled { opacity: 0.4; pointer-events: none; text-decoration: line-through; }
+}

@@ -1,0 +1,44 @@
+// =============================================================
+//  ABSTRACTS / FUNCTIONS
+//  Reusable Sass helper functions.
+// =============================================================
+@use 'sass:math';
+@use 'variables' as *;
+
+// Convert a pixel value to rem units (relative to $fs-root).
+//   rem(24)  ->  1.5rem
+@function rem($px, $base: $fs-root) {
+  @return math.div($px, $base) * 1rem;
+}
+
+// Fetch a breakpoint value from the $breakpoints map safely.
+@function bp($name) {
+  @if map-has-key($breakpoints, $name) {
+    @return map-get($breakpoints, $name);
+  }
+  @warn "Unknown breakpoint `#{$name}`.";
+  @return null;
+}
+
+// Lighten a colour by mixing with white (tint).
+@function tint($color, $amount) {
+  @return mix(#ffffff, $color, $amount);
+}
+
+// Darken a colour by mixing with black (shade).
+@function shade($color, $amount) {
+  @return mix(#000000, $color, $amount);
+}
+
+// Produce an rgba colour from a hex + opacity for overlays.
+@function alpha($color, $opacity) {
+  @return rgba($color, $opacity);
+}
+
+// Fluid clamp helper for responsive typography.
+//   fluid(1rem, 2rem) -> clamp(1rem, calc(...), 2rem)
+@function fluid($min, $max, $min-vw: $mobile, $max-vw: $desktop) {
+  $slope: math.div(($max - $min), ($max-vw - $min-vw));
+  $base: $min - $slope * $min-vw;
+  @return clamp(#{$min}, #{$base} + #{$slope * 100vw}, #{$max});
+}

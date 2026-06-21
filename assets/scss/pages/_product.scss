@@ -1,0 +1,148 @@
+// =============================================================
+//  PAGES / PRODUCT DETAILS
+// =============================================================
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.product {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-6;
+  @include respond-to('laptop') { grid-template-columns: 1.1fr 1fr; align-items: start; }
+}
+
+// -------------------------------------------------------------
+//  Gallery
+// -------------------------------------------------------------
+.gallery {
+  display: grid;
+  gap: $space-3;
+  @include respond-to('mobile') { grid-template-columns: 76px 1fr; }
+  @include respond-to('laptop') { position: sticky; top: calc(#{$header-height} + #{$space-4}); }
+
+  &__thumbs {
+    display: flex;
+    gap: $space-2;
+    order: 2;
+    overflow: auto;
+    @include custom-scrollbar;
+    @include respond-to('mobile') { flex-direction: column; order: 0; }
+  }
+  &__thumb {
+    width: 64px; flex-shrink: 0;
+    border: 2px solid transparent;
+    border-radius: $radius;
+    overflow: hidden;
+    cursor: pointer;
+    @include aspect(3 / 4);
+    &.is-active { border-color: $secondary; }
+  }
+
+  &__main {
+    position: relative;
+    border-radius: $radius-lg;
+    overflow: hidden;
+    background: $surface-alt;
+    cursor: zoom-in;
+    @include aspect(3 / 4);
+
+    img { @include aspect(3 / 4); transition: transform $transition-slow; }
+    &:hover img { transform: scale(1.5); }
+  }
+
+  &__badge { position: absolute; top: $space-4; left: $space-4; z-index: 2; }
+
+  // Video placeholder tile
+  &__video {
+    position: relative;
+    @include flex-center;
+    border-radius: $radius;
+    overflow: hidden;
+    background: $primary;
+    color: #fff;
+    @include aspect(3 / 4);
+    cursor: pointer;
+    i { font-size: $fs-3xl; }
+  }
+}
+
+// -------------------------------------------------------------
+//  Product info column
+// -------------------------------------------------------------
+.product-info {
+  &__brand { color: $secondary; text-transform: uppercase; letter-spacing: 1px; font-weight: $fw-semibold; font-size: $fs-sm; }
+  &__title { font-size: fluid($fs-xl, $fs-2xl); margin-block: $space-2; }
+
+  &__rating { display: flex; align-items: center; gap: $space-2; margin-bottom: $space-4;
+    .stars { color: $secondary; }
+    .link { color: $muted; font-size: $fs-sm; &:hover { color: $primary; } } }
+
+  &__price {
+    display: flex; align-items: baseline; gap: $space-3;
+    padding-block: $space-4;
+    border-block: 1px solid $border-color;
+    .now { font-size: $fs-2xl; font-weight: $fw-bold; color: $primary; }
+    .was { font-size: $fs-lg; color: $muted; text-decoration: line-through; }
+    .off { color: $success; font-weight: $fw-semibold; }
+  }
+  &__tax { font-size: $fs-xs; color: $muted; margin-top: $space-1; }
+
+  &__section { margin-top: $space-5; }
+  &__label { display: flex; justify-content: space-between; font-weight: $fw-semibold; margin-bottom: $space-3;
+    a { font-size: $fs-sm; color: $secondary; font-weight: $fw-medium; } }
+
+  &__cta {
+    display: flex;
+    gap: $space-3;
+    margin-top: $space-6;
+    flex-wrap: wrap;
+    .btn { flex: 1; min-width: 140px; }
+  }
+
+  // Trust list
+  &__trust {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-3;
+    margin-top: $space-6;
+    @include respond-to('mobile') { grid-template-columns: repeat(4, 1fr); }
+    li { @include flex(column, center, center); text-align: center; gap: $space-1; font-size: $fs-xs; color: $muted;
+      i { font-size: $fs-xl; color: $secondary; } }
+  }
+}
+
+// Delivery checker
+.delivery-check {
+  margin-top: $space-5;
+  padding: $space-4;
+  background: $surface-alt;
+  border-radius: $radius;
+
+  &__row { display: flex; gap: $space-2; margin-top: $space-3; }
+  &__field { flex: 1; }
+  &__result { margin-top: $space-3; font-size: $fs-sm; color: $success; display: none; &.is-shown { display: block; } }
+}
+
+// Spec table
+.spec-table {
+  font-size: $fs-sm;
+  th, td { padding: $space-3 $space-4; border-bottom: 1px solid $border-color; text-align: left; }
+  th { color: $muted; font-weight: $fw-medium; width: 40%; }
+  td { color: $text-dark; font-weight: $fw-medium; }
+}
+
+// Review summary
+.review-summary {
+  display: grid;
+  gap: $space-5;
+  @include respond-to('tablet') { grid-template-columns: 240px 1fr; }
+
+  &__score { text-align: center; padding: $space-5; background: $surface-alt; border-radius: $radius-lg; }
+  &__big { font-size: 3rem; font-family: $font-heading; color: $primary; line-height: 1; }
+  &__bars { display: flex; flex-direction: column; gap: $space-2; }
+}
+.rating-bar {
+  display: flex; align-items: center; gap: $space-3; font-size: $fs-sm;
+  &__track { flex: 1; height: 8px; background: $surface-alt; border-radius: $radius-pill; overflow: hidden; }
+  &__fill { height: 100%; @include gold-gradient; }
+}

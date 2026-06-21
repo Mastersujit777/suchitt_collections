@@ -1,0 +1,168 @@
+// =============================================================
+//  COMPONENTS / PRODUCT CARD
+//  Core reusable product tile used across every listing.
+// =============================================================
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: $surface;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  border: 1px solid $border-color;
+  transition: transform $transition, box-shadow $transition, border-color $transition;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: $shadow-lg;
+    border-color: $gold-light;
+
+    .product-card__actions { opacity: 1; transform: translateX(0); }
+    .product-card__img--hover { opacity: 1; }
+    .product-card__cart { transform: translateY(0); opacity: 1; }
+  }
+
+  // Media wrapper
+  &__media {
+    position: relative;
+    overflow: hidden;
+    @include aspect(3 / 4);
+    background: $surface-alt;
+  }
+
+  &__img {
+    @include aspect(3 / 4);
+    transition: transform $transition-slow, opacity $transition;
+  }
+  &__img--hover {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+
+  // Badges (top-left)
+  &__badges {
+    position: absolute;
+    top: $space-3; left: $space-3;
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+    z-index: 2;
+  }
+
+  // Floating quick actions (top-right)
+  &__actions {
+    position: absolute;
+    top: $space-3; right: $space-3;
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    z-index: 2;
+    opacity: 0;
+    transform: translateX(10px);
+    transition: opacity $transition, transform $transition;
+
+    @include respond-below('tablet') { opacity: 1; transform: none; }
+  }
+
+  &__action {
+    @include flex-center;
+    width: 38px; height: 38px;
+    border-radius: $radius-circle;
+    background: rgba(#fff, 0.95);
+    color: $primary;
+    box-shadow: $shadow-sm;
+    font-size: $fs-base;
+    transition: background $transition-fast, color $transition-fast, transform $transition-fast;
+
+    &:hover { @include gold-gradient; color: #fff; }
+    &.is-active { background: $danger; color: #fff; }
+    &.is-active .bi-heart::before { content: "\f415"; } // filled heart
+  }
+
+  // Add-to-cart bar revealed on hover
+  &__cart {
+    position: absolute;
+    left: $space-3; right: $space-3; bottom: $space-3;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity $transition, transform $transition;
+
+    @include respond-below('tablet') { opacity: 1; transform: none; }
+  }
+
+  // Body
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+    padding: $space-4;
+  }
+
+  &__brand {
+    font-size: $fs-xs;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: $muted;
+    font-weight: $fw-medium;
+  }
+
+  &__title {
+    font-family: $font-body;
+    font-size: $fs-sm;
+    font-weight: $fw-medium;
+    color: $text-dark;
+    @include line-clamp(2);
+    min-height: 2.6em;
+
+    a:hover { color: $primary; }
+  }
+
+  // Rating row
+  &__rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: $fs-xs;
+    color: $muted;
+
+    .stars { color: $secondary; letter-spacing: 1px; }
+    .count { color: $muted; }
+  }
+
+  // Price row
+  &__price {
+    display: flex;
+    align-items: baseline;
+    gap: $space-2;
+    margin-top: $space-1;
+
+    .now { font-size: $fs-base; font-weight: $fw-bold; color: $primary; }
+    .was { font-size: $fs-sm; color: $muted; text-decoration: line-through; }
+    .off { font-size: $fs-xs; font-weight: $fw-semibold; color: $success; }
+  }
+
+  // Available colour dots
+  &__colors {
+    display: flex;
+    gap: 6px;
+    margin-top: $space-2;
+
+    span {
+      width: 16px; height: 16px;
+      border-radius: $radius-circle;
+      box-shadow: 0 0 0 1px $border-color;
+    }
+  }
+
+  // Compact horizontal variant (used in recommended lists)
+  &--row {
+    flex-direction: row;
+    .product-card__media { width: 110px; flex-shrink: 0; }
+    .product-card__body { flex: 1; }
+  }
+}

@@ -1,0 +1,115 @@
+// =============================================================
+//  LAYOUT / FOOTER
+// =============================================================
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.footer {
+  @include primary-gradient(180deg);
+  color: rgba(#fff, 0.82);
+  padding-top: $space-8;
+
+  a:hover { color: $accent; }
+
+  // Trust badges strip
+  &__trust {
+    @include container;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-4;
+    padding-bottom: $space-7;
+    border-bottom: 1px solid rgba(#fff, 0.12);
+
+    @include respond-to('tablet') { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  &__trust-item {
+    @include flex(column, center, center);
+    text-align: center;
+    gap: $space-2;
+    i { font-size: $fs-2xl; color: $accent; }
+    strong { color: #fff; font-size: $fs-sm; }
+    span { font-size: $fs-xs; color: rgba(#fff, 0.65); }
+  }
+
+  // Main link columns
+  &__main {
+    @include container;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-6;
+    padding-block: $space-7;
+
+    @include respond-to('mobile') { grid-template-columns: repeat(2, 1fr); }
+    @include respond-to('laptop') { grid-template-columns: 2fr 1fr 1fr 1fr; }
+  }
+
+  &__brand {
+    .header__logo { color: #fff; margin-bottom: $space-3; span { color: $accent; } }
+    p { color: rgba(#fff, 0.7); font-size: $fs-sm; max-width: 320px; }
+  }
+
+  &__col-title {
+    font-family: $font-heading;
+    font-size: $fs-md;
+    color: #fff;
+    margin-bottom: $space-4;
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    li a {
+      font-size: $fs-sm;
+      color: rgba(#fff, 0.75);
+      transition: color $transition-fast, padding-left $transition-fast;
+      &:hover { padding-left: $space-1; }
+    }
+  }
+
+  // Social icons
+  &__social {
+    display: flex;
+    gap: $space-3;
+    margin-top: $space-4;
+
+    a {
+      @include flex-center;
+      width: 40px; height: 40px;
+      border-radius: $radius-circle;
+      background: rgba(#fff, 0.1);
+      color: #fff;
+      transition: background $transition, transform $transition;
+      &:hover { @include gold-gradient; transform: translateY(-3px); }
+    }
+  }
+
+  // Payment methods + copyright
+  &__bottom {
+    border-top: 1px solid rgba(#fff, 0.12);
+    .footer__bottom-inner {
+      @include container;
+      @include flex(column, center, center, wrap, $space-3);
+      padding-block: $space-4;
+      text-align: center;
+
+      @include respond-to('tablet') { flex-direction: row; justify-content: space-between; }
+    }
+    p { font-size: $fs-xs; color: rgba(#fff, 0.6); }
+  }
+
+  &__payments {
+    display: flex;
+    gap: $space-2;
+    flex-wrap: wrap;
+    span {
+      padding: 4px 10px;
+      font-size: $fs-xs;
+      font-weight: $fw-medium;
+      background: rgba(#fff, 0.12);
+      border-radius: $radius-sm;
+      color: #fff;
+    }
+  }
+}
